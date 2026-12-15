@@ -1,7 +1,7 @@
 // Magic Kamera service worker — lets the app open with a weak or no signal.
 // Only the app's own files are cached. Calls to Google Gemini, gofile, preset
 // sources and every non-GET request go straight to the network untouched.
-const CACHE = 'mk-shell-v1';
+const CACHE = 'mk-shell-v2';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.webmanifest', './icons/icon-192.png'])).then(() => self.skipWaiting()));
