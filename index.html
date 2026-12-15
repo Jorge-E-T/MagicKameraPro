@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Magic Kamera</title>
+    <meta name="theme-color" content="#17121A">
+    <meta name="color-scheme" content="dark">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Magic Kamera">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <script type="module" crossorigin src="./assets/main-CJ7OCocc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-BXk2MkhM.css">
+</head>
+<body>
+    <div id="app">
+    <div class="start-screen" id="start-screen">
+
+    <!-- Floating background particles -->
+    <div class="stars-bg" aria-hidden="true">
+        <div class="star star-1"></div>
+        <div class="star star-2"></div>
+        <div class="star star-3"></div>
+        <div class="star star-4"></div>
+        <div class="star star-5"></div>
+        <div class="star star-6"></div>
+    </div>
+
+    <div class="camera-animation">
+
+        <!-- Radar pulse rings -->
+        <div class="sparkles">
+            <div class="sparkle sparkle-1">✨</div>
+            <div class="sparkle sparkle-2">✨</div>
+            <div class="sparkle sparkle-3">✨</div>
+            <div class="sparkle sparkle-4">✨</div>
+            <div class="radar-ring radar-ring-1" aria-hidden="true"></div>
+            <div class="radar-ring radar-ring-2" aria-hidden="true"></div>
+            <div class="radar-ring radar-ring-3" aria-hidden="true"></div>
+        </div>
+
+        <div class="camera-body">
+            <div class="camera-lens">
+                <div class="lens-inner"></div>
+                <div class="lens-reflection"></div>
+            </div>
+            <div class="camera-flash"></div>
+            <div class="camera-button-top"></div>
+            <div class="camera-viewfinder"></div>
+        </div>
+    </div>
+    <h1 class="magic-title">✨ Magic Kamera ✨</h1>
+    <p class="start-text">Tutorial located in menu (☰) under settings (⚙️)</p>
+    <div style="display:flex;gap:3vw;justify-content:center;align-items:center;width:100%;">
+        <button id="start-button" class="start-button" style="min-width:0;flex:1;max-width:42vw;padding:5vw 3vw;font-size:5vw;">Start</button>
+        <button id="splash-tour-button" class="start-button" style="min-width:0;flex:1;max-width:42vw;padding:5vw 3vw;font-size:5vw;background:linear-gradient(135deg,#333 0%,#111 100%);border-color:#FE5F00;box-shadow:0 6px 25px rgba(254,95,0,0.3);">▶ Tour</button>
+    </div>
+    <p id="app-version" style="font-size:10px;color:#888;margin-top:8px;"></p>
+    </div>
+        <div class="camera-container" id="camera-container" style="display: none;">
+            <video id="video" autoplay playsinline muted></video>
+            <img id="captured-image" style="display: none;" alt="Captured photo">
+            <canvas id="canvas" style="display: none;"></canvas>
+        </div>
+        <p id="status" class="status-text" style="display: none;">Initializing camera...</p>
+        <button id="reset-button" class="reset-button" style="display: none;">New Photo</button>
+        <button id="camera-button" class="camera-button" title="Switch Camera" style="display: none;">📷</button>
+        <!-- Left carousel: Menu, Gallery, Master Prompt, Options — default visible -->
+        <div id="left-cam-carousel" class="left-cam-carousel" style="display: none;">
+            <div class="left-cam-carousel-track">
+                <button id="menu-button" class="left-cam-btn" title="Menu">
+                    <span class="button-icon">☰</span>
+                    <span class="button-label">MENU</span>
+                </button>
+                <button id="gallery-button" class="left-cam-btn" title="Gallery">
+                    <span class="button-icon">🖼️</span>
+                    <span class="button-label">GALLERY</span>
+                </button>
+                <button id="cam-master-prompt-btn" class="left-cam-btn" title="Master Prompt">
+                    <span class="button-icon">📝</span>
+                    <span class="button-label">MASTER</span>
+                </button>
+                <button id="cam-options-btn" class="left-cam-btn" title="Toggle Options">
+                    <span class="button-icon">🎛️</span>
+                    <span class="button-label">OPTIONS</span>
+                </button>
+            </div>
+        </div>
+        <!-- Mode Buttons Carousel Container -->
+<div id="mode-carousel" class="mode-carousel" style="display: none;">
+    <div class="mode-carousel-track">
+        <button id="random-toggle" class="mode-button" title="Toggle Random Mode" data-mode="random">
+            <span class="mode-icon">🎲</span>
+            <span class="mode-label">RANDOM</span>
+        </button>
+        <button id="motion-toggle" class="mode-button" title="Motion Detection: OFF" data-mode="motion">
+            <span class="mode-icon">👁️</span>
+            <span class="mode-label">MOTION</span>
+        </button>
+        <button id="burst-toggle" class="mode-button" title="Toggle Burst Mode" data-mode="burst">
+            <span class="mode-icon">📸⚡</span>
+            <span class="mode-label">BURST</span>
+        </button>
+        <button id="timer-toggle" class="mode-button" title="Toggle Timer Mode" data-mode="timer">
+            <span class="mode-icon">⏱️</span>
+            <span class="mode-label">TIMER</span>
+        </button>
+        <button id="camera-multi-preset-toggle" class="mode-button" title="Multi Preset" data-mode="camera-multi">
+            <span class="mode-icon">🎞️</span>
+            <span class="mode-label">MULTI</span>
+        </button>
+        <button id="camera-combine-toggle" class="mode-button" title="Combine Mode" data-mode="camera-combine">
+            <span class="mode-icon">🖼️🖼️</span>
+            <span class="mode-label">COMBINE</span>
+        </button>
+        <button id="camera-layer-toggle" class="mode-button" title="Layer Presets" data-mode="camera-layer">
+            <span class="mode-icon">📑</span>
+            <span class="mode-label">LAYER</span>
+        </button>
+    </div>
+</div>
+                
+        <!-- Style Name Reveal -->
+        <div id="style-reveal" class="style-reveal" style="display: none;">
+            <span id="style-reveal-text"></span>
+        </div>
+        
+        <!-- Timer Countdown -->
+        <div id="timer-countdown" class="timer-countdown" style="display: none;">
+            <span id="timer-countdown-text"></span>
+        </div>
+        
+        <!-- Connection Status -->
+        <div id="connection-status" class="connection-status online" style="display: none;">
+            <span id="connection-text">Online</span>
+        </div>
+
+        <!-- Updates Available Indicator -->
+        <div id="updates-indicator" class="updates-indicator" style="display: none;">
+            <span>🔴 Updates</span>
+        </div>
+        
+        <!-- Queue Status -->
+        <div id="queue-status" class="queue-status" style="display: none;">
+            <span id="queue-count">0</span> queued
+        </div>
+        
+        <!-- Sync Button -->
+        <button id="sync-button" class="sync-button" title="Sync Queued Photos" style="display: none;">
+    <span class="sync-spin-icon"></span><span class="sync-emoji-icon">🔄</span><span class="sync-label">Sync (<span id="sync-count">0</span>)</span>
+</button>
+        
+        <!-- Unified Menu -->
+        <div id="unified-menu" class="styles-menu" style="display: none;">
+            <div class="styles-menu-content">
+                <div class="styles-menu-header">
+                    <h2>MENU</h2>
+                    <div class="menu-nav-buttons">
+                        <button id="menu-add-preset-button" class="menu-jump-button" title="Add Preset">+</button>
+                        <button id="settings-menu-button" class="menu-jump-button" title="Settings">⚙️</button>
+                        <button id="jump-to-top" class="menu-jump-button" title="Jump to top">↑</button>
+                        <button id="jump-to-bottom" class="menu-jump-button" title="Jump to bottom">↓</button>
+                        <button id="close-menu" class="close-button">×</button>
+                    </div>
+                </div>
+                <div class="styles-menu-scroll-container">
+
+                <!-- Styles Section -->
+                <div class="menu-section">
+    <h3 class="menu-section-title">AI Styles (<span id="styles-count">0</span>)</h3>
+    <div class="filter-row">
+        <input type="text" id="style-filter" class="style-filter" placeholder="Filter styles...double click on x to clear">
+        <button class="filter-blur-btn" id="style-filter-blur-btn" title="Dismiss keyboard">×</button>
+    </div>
+                    <div id="menu-styles-list" class="menu-list">
+                        <!-- Styles will be dynamically added here -->
+                    </div>
+                </div>
+                </div>
+                <div id="menu-category-hint" class="menu-category-footer" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Settings Submenu -->
+        <div id="settings-submenu" class="submenu" style="display: none;">
+            <div class="submenu-content">
+                <div class="submenu-header">
+                    <h3>SETTINGS</h3>
+                    <div class="menu-nav-buttons">
+                        <button id="settings-jump-up" class="menu-jump-button" title="Scroll up">↑</button>
+                        <button id="settings-jump-down" class="menu-jump-button" title="Scroll down">↓</button>
+                        <button id="settings-back" class="close-button">×</button>
+                    </div>
+                </div>
+                <div class="submenu-list">
+                    <!-- AI Engine: rabbit r1 magic on the r1, Google Gemini on phones -->
+                    <div class="menu-section">
+                        <button id="ai-engine-settings-button" class="menu-section-button">
+                            <span class="menu-section-title">✨ AI Engine</span>
+                            <span id="ai-engine-hint" class="menu-section-value">rabbit r1 magic</span>
+                            <span class="menu-section-arrow">›</span>
+                        </button>
+                    </div>
+
+                    <!-- Resolution Settings -->
+                    <div class="menu-section">
+                        <button id="resolution-settings-button" class="menu-section-button">
+                            <span class="menu-section-title">Resolution</span>
+                            <span id="current-resolution-display" class="menu-section-value">640x480</span>
+                            <span class="menu-section-arrow">›</span>
+                        </button>
+                    </div>
+
+                 <!-- Aspect Ratio Settings -->
+                 <div class="menu-section">
+                        <button id="aspect-ratio-settings-button" class="menu-section-button">
+                            <span class="menu-section-title">Aspect Ratio</span>
+                            <span id="current-aspect-ratio-display" class="menu-section-value">None</span>
+                            <span class="menu-section-arrow">›</span>
+                        </button>
+                 </div>
+
+                    <!-- White Balance Settings - COMMENTED OUT -->
+                    <!-- <div class="menu-section">
+                        <button id="white-balance-settings-button" class="menu-section-button">
+                            <span class="menu-section-title">White Balance</span>
+                            <span id="current-white-balance-display" class="menu-section-value">Auto</span>
+                            <span class="menu-section-arrow">›</span>
+                        </button>
+                    </div> -->
+                    
+                    <!-- Burst Settings -->
+                    <div class="menu-section">
+                        <button id="burst-settings-button" class="menu-section-button">
+                            <span class="menu-section-title">Burst</span>
+                            <span id="current-burst-display" class="menu-section-value">5 photos, Medium</span>
+                            <span class="menu-section-arrow">›</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Timer Settings -->
+                    <div class="menu-section">
+                        <button id="timer-settings-button" class="menu-section-button">
+                            <span class="menu-section-title">Timer</span>
+                            <span id="current-timer-display" class="menu-section-value">10s, No Repeat</span>
+                            <span class="menu-section-arrow">›</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Master Prompt Settings -->
+                    <div class="menu-section">
+                        <button id="master-prompt-settings-button" class="menu-section-button">
+                            <span class="menu-section-title">Master Prompt</span>
+                            <span id="current-master-prompt-display" class="menu-section-value">Disabled</span>
+                            <span class="menu-section-arrow">›</span>
+                        </button>
+                    </div>
+
+                    <!-- Motion Detection Settings -->
+                    <div class="menu-section">
+                        <button id="motion-settings-button" class="menu-section-button">
+                            <span class="menu-section-title">Motion Detection</span>
+                            <span id="current-motion-display" class="menu-section-value">Sensitivity: Medium</span>
+                            <span class="menu-section-arrow">›</span>
+                        </button>
+                    </div>
+
+                    <!-- Visible Presets Settings -->
+                    <div class="menu-section">
+                       <button id="visible-presets-settings-button" class="menu-section-button">
+                           <span class="menu-section-title">Visible Presets</span>
+                           <span id="current-visible-presets-display" class="menu-section-value">All Visible</span>
+                           <span class="menu-section-arrow">›</span>
+                       </button>
+                    </div>
+
+                    <!-- Preset Builder -->
+                    <div class="menu-section">
+                        <button id="preset-builder-button" class="menu-section-button">
+                            <span class="menu-section-title">Preset Builder</span>
+                            <span class="menu-section-arrow">›</span>
+                        </button>
+                    </div>
+                   
+                     <!-- No Magic Toggle -->
+                    <div class="menu-section">
+                        <button id="no-magic-toggle-button" class="menu-section-button">
+                            <span class="menu-section-title">No Magic Mode</span>
+                            <span id="no-magic-status" class="menu-section-value">Disabled</span>
+                        </button>
+                    </div>
+
+                    <!-- Manual Options Toggle -->
+                    <div class="menu-section">
+                        <button id="manual-options-toggle-button" class="menu-section-button">
+                            <span class="menu-section-title">Manually Select Options</span>
+                            <span id="manual-options-status" class="menu-section-value">Disabled</span>
+                        </button>
+                    </div>
+
+                    <!-- Import Settings -->
+                    <div class="menu-section">
+                        <button id="import-resolution-settings-button" class="menu-section-button">
+                            <span class="menu-section-title">Import Resolution</span>
+                            <span id="current-import-resolution-display" class="menu-section-value">VGA</span>
+                            <span class="menu-section-arrow">›</span>
+                        </button>
+                    </div>
+
+                    <!-- Reset Database -->
+                    <div class="menu-section">
+                        <button id="factory-reset-button" class="menu-section-button">
+                            <span class="menu-section-title">⚠️ Reset Database</span>
+                            <span class="menu-section-arrow">›</span>
+                        </button>
+                    </div>
+
+                    <!-- Restore Deleted Items -->
+                    <div class="menu-section">
+                        <button id="restore-deleted-button" class="menu-section-button">
+                            <span class="menu-section-title">🗑️ Restore Deleted Items</span>
+                            <span class="menu-section-arrow">›</span>
+                        </button>
+                    </div>
+ 
+                    <!-- Import Presets -->
+                    <div class="menu-section">
+                        <button id="import-presets-button" class="menu-section-button">
+                            <span class="menu-section-title">📥 Import Presets</span>
+                            <span class="menu-section-value" id="import-presets-hint">Load from our Library</span>
+                        </button>
+                    </div>
+
+                    <!-- Preset File Settings -->
+                    <div class="menu-section">
+                        <button id="preset-file-settings-button" class="menu-section-button">
+                            <span class="menu-section-title">📂 Preset File Settings</span>
+                            <span class="menu-section-value" id="preset-file-settings-hint">Default Source</span>
+                            <span class="menu-section-arrow">›</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Button Settings -->
+                    <div class="menu-section">
+                        <button id="button-settings-button" class="menu-section-button">
+                            <span class="menu-section-title">Button Settings</span>
+                            <span class="menu-section-arrow">›</span>
+                        </button>
+                    </div>
+
+                    <!-- Tutorial -->
+                    <div class="menu-section">
+                        <button id="tutorial-button" class="menu-section-button">
+                            <span class="menu-section-title">Tutorial</span>
+                            <span class="menu-section-value">Learn how to use</span>
+                            <span class="menu-section-arrow">›</span>
+                        </button>
+                    </div>
+
+               </div>
+            </div>
+        </div>
+        
+        <!-- Reset Database Submenu -->
+        <div id="reset-database-submenu" class="submenu" style="display: none;">
+            <div class="submenu-content" style="position:relative;">
+                <div class="submenu-header">
+                    <h3>RESET DATABASE</h3>
+                    <button id="reset-database-back" class="close-button">×</button>
+                </div>
+                <!-- Scrollable checklist -->
+                <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:2vw 3vw;">
+                    <label class="reset-db-item">
+                        <input type="checkbox" id="reset-cb-custom" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title">Custom Presets</span>
+                            <span class="reset-db-desc">Deletes all presets you have created</span>
+                        </div>
+                    </label>
+                    <label class="reset-db-item">
+                        <input type="checkbox" id="reset-cb-edits" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title">Preset Edits</span>
+                            <span class="reset-db-desc">Undoes all changes you made to imported presets with the Edit button</span>
+                        </div>
+                    </label>
+                    <label class="reset-db-item">
+                        <input type="checkbox" id="reset-cb-queue" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title">Clear Photo Sync Queue</span>
+                            <span class="reset-db-desc">Removes all photos waiting to be synced and hides the Sync button</span>
+                        </div>
+                    </label>
+                    <label class="reset-db-item">
+                        <input type="checkbox" id="reset-cb-favorites" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title">Favorites</span>
+                            <span class="reset-db-desc">Clears all starred/favorite presets</span>
+                        </div>
+                    </label>
+                    <label class="reset-db-item">
+                        <input type="checkbox" id="reset-cb-credits" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title">Credits</span>
+                            <span class="reset-db-desc">Resets your credit count to 0 (default)</span>
+                        </div>
+                    </label>
+                    <label class="reset-db-item">
+                        <input type="checkbox" id="reset-cb-pfs" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title">Preset File Settings</span>
+                            <span class="reset-db-desc">Removes custom preset sources and re-enables the default source library</span>
+                        </div>
+                    </label>
+                    <label class="reset-db-item">
+                        <input type="checkbox" id="reset-cb-imported" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title">Reset Imported Presets to 0</span>
+                            <span class="reset-db-desc">Removes all presets imported from the library</span>
+                        </div>
+                    </label>
+                    <label class="reset-db-item">
+                        <input type="checkbox" id="reset-cb-visibility" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title">Visibility Settings</span>
+                            <span class="reset-db-desc">Shows all imported presets (resets hidden/visible state)</span>
+                        </div>
+                    </label>
+                    <label class="reset-db-item">
+                        <input type="checkbox" id="reset-cb-nomagic" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title">No Magic Mode</span>
+                            <span class="reset-db-desc">Resets No Magic Mode back to off (default)</span>
+                        </div>
+                    </label>
+                    <label class="reset-db-item">
+                        <input type="checkbox" id="reset-cb-manualopts" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title">Manually Selected Options</span>
+                            <span class="reset-db-desc">Resets Manually Selected Options back to off (default)</span>
+                        </div>
+                    </label>
+                    <label class="reset-db-item">
+                        <input type="checkbox" id="reset-cb-masterprompt" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title">Master Prompt</span>
+                            <span class="reset-db-desc">Clears all master prompt slots and disables master prompt</span>
+                        </div>
+                    </label>
+                    <label class="reset-db-item">
+                        <input type="checkbox" id="reset-cb-drawsettings" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title">Draw Settings</span>
+                            <span class="reset-db-desc">Resets the editor draw tool settings (fill tolerance &amp; contiguous, pencil pressure, tip feel &amp; stabilization) to default</span>
+                        </div>
+                    </label>
+                    <label class="reset-db-item">
+                        <input type="checkbox" id="reset-cb-buttons" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title">Button Settings</span>
+                            <span class="reset-db-desc">Resets camera and gallery button colors and tap settings</span>
+                        </div>
+                    </label>
+                    <label class="reset-db-item">
+                        <input type="checkbox" id="reset-cb-settings" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title">All Settings</span>
+                            <span class="reset-db-desc">Resets resolution, aspect ratio, burst, timer, motion detection, manual options, import resolution, preset file settings, draw settings &amp; button settings to default</span>
+                        </div>
+                    </label>
+                    <label class="reset-db-item">
+                        <input type="checkbox" id="reset-cb-gallery" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title">Delete All Gallery Images</span>
+                            <span class="reset-db-desc">Permanently removes all photos and folders from the gallery. Cannot be undone.</span>
+                        </div>
+                    </label>
+                    <div style="border-top:1px solid #FE5F00;margin:3vw 0 1vw;"></div>
+                    <label class="reset-db-item" style="border-color:#FE5F00;border-width:1px;">
+                        <input type="checkbox" id="reset-cb-default" class="reset-db-check">
+                        <div class="reset-db-label">
+                            <span class="reset-db-title" style="color:#FE5F00;">↩ Back to Default</span>
+                            <span class="reset-db-desc">Resets the entire program to factory state</span>
+                        </div>
+                    </label>
+                </div>
+                <!-- Sticky bottom buttons -->
+                <div style="display:flex;gap:3vw;padding:2vw 3vw;background:#000;border-top:1px solid #333;flex-shrink:0;">
+                    <button id="reset-db-clear-btn" class="close-button" style="flex:1;width:auto;min-width:0;font-size:3.8vw;font-weight:700;">Clear All</button>
+                    <button id="reset-db-apply-btn" class="close-button" style="flex:1;width:auto;min-width:0;font-size:3.8vw;font-weight:700;border-color:#d32f2f;color:#d32f2f;">Apply</button>
+                </div>
+                <!-- Inline confirmation overlay — shown on Apply -->
+                <div id="reset-db-confirm-overlay" style="display:none;position:absolute;inset:0;background:rgba(0,0,0,0.95);z-index:9999;flex-direction:column;align-items:center;justify-content:center;padding:5vw;">
+                    <div style="background:#1a1a1a;border:2px solid #d32f2f;border-radius:3vw;padding:5vw;width:100%;box-sizing:border-box;">
+                        <div id="reset-db-confirm-text" style="color:#ccc;font-size:3.6vw;line-height:1.2;margin-bottom:2vw;white-space:pre-line;"></div>
+                        <div style="display:flex;gap:3vw;">
+                            <button id="reset-db-confirm-yes" class="close-button" style="flex:1;width:auto;min-width:0;font-size:3.8vw;font-weight:700;border-color:#d32f2f;color:#d32f2f;">Confirm</button>
+                            <button id="reset-db-confirm-no" class="close-button" style="flex:1;width:auto;min-width:0;font-size:3.8vw;font-weight:700;">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Inline success overlay — shown after reset completes -->
+                <div id="reset-db-success-overlay" style="display:none;position:absolute;inset:0;background:rgba(0,0,0,0.95);z-index:9999;flex-direction:column;align-items:center;justify-content:center;padding:5vw;">
+                    <div style="background:#1a1a1a;border:2px solid #4CAF50;border-radius:3vw;padding:5vw;width:100%;box-sizing:border-box;text-align:center;">
+                        <div id="reset-db-success-text" style="color:#fff;font-size:3.8vw;line-height:1.7;margin-bottom:5vw;white-space:pre-line;"></div>
+                        <button id="reset-db-success-ok" class="close-button" style="width:auto;padding:0 8vw;font-size:3.8vw;font-weight:700;border-color:#4CAF50;color:#4CAF50;">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Restore Deleted Items Submenu -->
+        <div id="restore-deleted-submenu" class="submenu" style="display: none;">
+            <div class="submenu-content">
+                <div class="submenu-header">
+                    <h3>RESTORE DELETED ITEMS</h3>
+                    <button id="restore-deleted-back" class="close-button">×</button>
+                </div>
+                <div class="pfs-tab-bar">
+                    <div class="pfs-tab active" id="restore-tab-presets">Presets</div>
+                    <div class="pfs-tab" id="restore-tab-images">Images</div>
+                    <div class="pfs-tab" id="restore-tab-mp">Master</div>
+                </div>
+                <!-- Sticky action bar — Select All left, Restore + Delete right, same height as close button -->
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:2vw;background:#000;border-bottom:1px solid #333;flex-shrink:0;gap:2vw;">
+                    <button id="restore-select-all-btn" class="menu-jump-button" style="height:8vw;min-height:32px;width:auto;padding:0 3vw;white-space:nowrap;">Select All</button>
+                    <div style="display:flex;gap:2vw;">
+                        <button id="restore-restore-btn" class="menu-jump-button" style="height:8vw;min-height:32px;width:auto;padding:0 3vw;background:#4CAF50;color:#fff;border-color:#4CAF50;white-space:nowrap;">Restore</button>
+                        <button id="restore-delete-btn" class="menu-jump-button" style="height:8vw;min-height:32px;width:auto;padding:0 3vw;background:#d32f2f;color:#fff;border-color:#d32f2f;white-space:nowrap;">Delete</button>
+                    </div>
+                </div>
+                <!-- Scrollable content -->
+                <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+                    <div id="restore-panel-presets" style="display:block;">
+                        <div id="restore-presets-list"></div>
+                    </div>
+                    <div id="restore-panel-images" style="display:none;">
+                        <div id="restore-images-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;padding:2vw;align-content:start;"></div>
+                    </div>
+                    <div id="restore-panel-mp" style="display:none;">
+                        <div id="restore-mp-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+         <!-- Resolution Submenu -->
+        <div id="resolution-submenu" class="submenu" style="display: none;">
+            <div class="submenu-content">
+                <div class="submenu-header">
+                    <h3>RESOLUTION</h3>
+                    <button id="resolution-back" class="close-button">×</button>
+                </div>
+                <div id="resolution-list" class="submenu-list">
+                    <!-- Resolution options will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Aspect Ratio Submenu -->        
+<div id="aspect-ratio-submenu" class="submenu" style="display: none;">
+    <div class="submenu-content">
+        <div class="submenu-header">
+            <h3>ASPECT RATIO</h3>
+            <button id="aspect-ratio-back" class="close-button">×</button>
+        </div>
+        <div class="submenu-list">
+            <label class="resolution-item" style="cursor: pointer; display: flex; align-items: center;">
+                <input type="checkbox" id="aspect-ratio-1-1" name="aspect-ratio" style="width: 18px; height: 18px; margin-right: 12px;">
+                <span>1:1 - Square</span>
+            </label>
+            <label class="resolution-item" style="cursor: pointer; display: flex; align-items: center;">
+                <input type="checkbox" id="aspect-ratio-16-9" name="aspect-ratio" style="width: 18px; height: 18px; margin-right: 12px;">
+                <span>16:9 - Letterbox</span>
+            </label>
+        </div>
+    </div>
+</div>
+
+        <!-- Burst Submenu -->
+        <div id="burst-submenu" class="submenu" style="display: none;">
+            <div class="submenu-content">
+                <div class="submenu-header">
+                    <h3>BURST SETTINGS</h3>
+                    <button id="burst-back" class="close-button">×</button>
+                </div>
+                <div class="submenu-list">
+                    <div class="burst-setting-item">
+                        <label for="burst-count-slider">Photos per burst: <span id="burst-count-value">5</span></label>
+                        <input type="range" id="burst-count-slider" min="2" max="10" value="5" step="1">
+                    </div>
+                    <div class="burst-setting-item">
+                        <label for="burst-speed-slider">Burst speed: <span id="burst-speed-value">Medium</span></label>
+                        <input type="range" id="burst-speed-slider" min="1" max="3" value="2" step="1">
+                        <div class="burst-speed-labels">
+                            <span>Slow</span>
+                            <span>Medium</span>
+                            <span>Fast</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- White Balance Submenu - COMMENTED OUT -->
+        <!-- <div id="white-balance-submenu" class="submenu" style="display: none;">
+            <div class="submenu-content">
+                <div class="submenu-header">
+                    <button id="white-balance-back" class="back-button">‹ Back</button>
+                    <h3>White Balance</h3>
+                </div>
+                <div id="white-balance-list" class="submenu-list">
+                    White balance options will be dynamically added here
+                </div>
+            </div>
+        </div> -->
+
+        <!-- Timer Settings Submenu -->
+<div id="timer-settings-submenu" class="submenu" style="display: none;">
+    <div class="submenu-content">
+        <div class="submenu-header">
+            <h3>TIMER SETTINGS</h3>
+            <button id="timer-settings-back" class="close-button">×</button>
+        </div>
+        <div class="submenu-list">
+            <div class="burst-setting-item">
+                <label for="timer-delay-slider">Timer Delay: <span id="timer-delay-value">10</span>s</label>
+                <input type="range" id="timer-delay-slider" min="1" max="3" value="3" step="1">
+                <div class="burst-speed-labels">
+                    <span>3s</span>
+                    <span>5s</span>
+                    <span>10s</span>
+                </div>
+            </div>
+            <div class="burst-setting-item">
+                <label class="master-prompt-checkbox-label">
+                    <input type="checkbox" id="timer-repeat-enabled" class="master-prompt-checkbox">
+                    <span>Repeat Timer (continuous capture)</span>
+                </label>
+                <p class="setting-hint">When enabled, timer automatically repeats after each photo. Click timer button to stop.</p>
+            </div>
+            <!-- ADD THIS NEW SECTION -->
+            <div class="burst-setting-item">
+    <label for="timer-repeat-interval-input">Repeat Interval</label>
+    <div style="display: flex; gap: 2vw; align-items: center;">
+        <input type="number" id="timer-repeat-interval-input" min="1" max="9999" value="1" style="flex: 1; padding: 3vw; font-size: 4vw; background-color: #222; color: #fff; border: 1px solid #444; border-radius: 2vw;">
+        <select id="timer-repeat-interval-unit" style="padding: 3vw; font-size: 4vw; background-color: #222; color: #fff; border: 1px solid #444; border-radius: 2vw;">
+            <option value="1">Seconds</option>
+            <option value="60">Minutes</option>
+            <option value="3600">Hours</option>
+        </select>
+    </div>
+    <p class="setting-hint">Time to wait between repeated captures.</p>
+</div>
+        </div>
+    </div>
+</div>
+        
+               <!-- Preset File Settings Submenu -->
+<div id="preset-file-settings-submenu" class="submenu" style="display: none;">
+    <div class="submenu-content">
+        <div class="submenu-header">
+            <h3>PRESET FILE SETTINGS</h3>
+            <button id="preset-file-settings-back" class="close-button">×</button>
+        </div>
+        <!-- Sticky tab bar -->
+        <div class="pfs-tab-bar">
+            <div class="pfs-tab active" id="pfs-tab-sources">Preset Sources</div>
+            <div class="pfs-tab" id="pfs-tab-previews">Preview Images</div>
+        </div>
+        <div class="submenu-list">
+
+            <!-- ── TAB 1: PRESET SOURCES ── -->
+            <div id="pfs-panel-sources" class="pfs-tab-panel active">
+                <!-- All sources (default + custom) — rendered by JS -->
+                <div class="burst-setting-item">
+                    <label style="font-weight:bold; font-size:12px;">Preset Sources</label>
+                    <div id="custom-preset-sources-list" style="margin-top:6px;">
+                        <div id="no-custom-sources-msg" style="color:#666; font-size:11px; padding:8px 0;">No custom sources added yet.</div>
+                    </div>
+                </div>
+
+                <!-- Add / Edit source form -->
+                <div class="burst-setting-item" style="margin-top:14px; border-top:1px solid #333; padding-top:14px;">
+                    <label id="add-source-form-label" style="font-weight:bold; font-size:12px;">Add Custom Source</label>
+                    <p class="setting-hint" style="margin-top:4px;">Type the raw URL to any JSON preset file. Any Github URL entered MUST start with the raw format (raw.githubusercontent.com/...). In GitHub, open the file and click the <strong>Raw</strong> button, then copy the URL from your browser.</p>
+                    <input type="text" id="new-preset-source-name" placeholder="Name (e.g. My Presets)"
+                        style="width:100%; box-sizing:border-box; padding:8px; margin-top:8px; background:#222; color:#fff; border:1px solid #444; border-radius:4px; font-size:12px;">
+                    <input type="text" id="new-preset-source-url" placeholder="https://raw.githubusercontent.com/..."
+                        style="width:100%; box-sizing:border-box; padding:8px; margin-top:6px; background:#222; color:#fff; border:1px solid #444; border-radius:4px; font-size:12px;">
+                    <div class="preset-source-footer-row">
+                        <button id="add-preset-source-btn" class="preset-source-add-btn">+ Add Source</button>
+                        <button id="convert-github-url-btn" class="preset-source-convert-btn">Convert GitHub to Raw</button>
+                    </div>
+                    <div id="preset-source-qr-hint" style="display:none; margin-top:8px; padding:8px 10px; background:rgba(76,175,80,0.12); border:1px solid #4CAF50; border-radius:4px; font-size:11px; color:#4CAF50;"></div>
+                </div>
+
+                <!-- Import via QR Code -->
+                <div class="burst-setting-item" style="margin-top:14px; border-top:1px solid #333; padding-top:14px;">
+                    <label style="font-weight:bold; font-size:12px;">Import Source via QR Code</label>
+                    <p class="setting-hint" style="margin-top:4px;">Upload your JSON file to catbox.moe, generate a QR code at qr-code-generator.com, then scan it here. The URL will be filled in automatically — just confirm the name and tap + Add Source.</p>
+                    <button id="import-preset-source-qr-btn" style="width:100%; margin-top:10px; padding:10px; background:#1a1a1a; border:1px solid #FE5F00; border-radius:4px; color:#FE5F00; font-size:13px; font-weight:bold; cursor:pointer; letter-spacing:0.5px;">📷 Scan QR Code to Import Source</button>
+                </div>
+            </div>
+
+            <!-- ── TAB 2: PREVIEW IMAGES ── -->
+            <div id="pfs-panel-previews" class="pfs-tab-panel">
+                <div class="burst-setting-item">
+                    <label style="font-weight:bold; font-size:12px;">Import Preview Images via QR Code</label>
+                    <p class="setting-hint" style="margin-top:4px;">Upload your preview image to <strong>catbox.moe</strong> and get the direct link. Generate a QR code from that link at <strong>qr-code-generator.com</strong>, then scan it here. Imported images will appear below and can be assigned to any preset as its preview.</p>
+                    <button id="import-preview-image-qr-btn" style="width:100%; margin-top:10px; padding:10px; background:#1a1a1a; border:1px solid #FE5F00; border-radius:4px; color:#FE5F00; font-size:13px; font-weight:bold; cursor:pointer; letter-spacing:0.5px;">📷 Scan QR Code to Import Preview Images</button>
+                    <div id="preview-image-import-hint" style="display:none; margin-top:8px; padding:8px 10px; background:rgba(76,175,80,0.12); border:1px solid #4CAF50; border-radius:4px; font-size:11px; color:#4CAF50;"></div>
+                </div>
+                <div class="burst-setting-item" style="margin-top:14px; border-top:1px solid #333; padding-top:14px;">
+                    <label style="font-weight:bold; font-size:12px;">Imported Preview Images</label>
+                    <div id="preview-image-gallery" style="margin-top:8px;">
+                        <div id="no-preview-images-msg" style="color:#666; font-size:11px; padding:8px 0;">No preview images imported yet.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+                <!-- Master Prompt Submenu -->        
+<div id="master-prompt-submenu" class="submenu" style="display: none;">
+    <div class="submenu-content">
+        <div class="submenu-header">
+            <h3>MASTER PROMPT</h3>
+            <button id="master-prompt-toggle-btn" class="close-button" style="width:auto;padding:0 3vw;font-size:3.8vw;font-weight:700;margin-right:2vw;">OFF</button>
+            <button id="master-prompt-back" class="close-button">×</button>
+        </div>
+        <!-- Sticky ADD / REMOVE toolbar -->
+        <div id="mp-toolbar" style="display:flex;align-items:center;padding:2vw;background:#000;border-bottom:1px solid #333;flex-shrink:0;gap:2vw;">
+            <button id="mp-add-btn" class="close-button" style="width:auto;padding:0 4vw;font-size:3.8vw;font-weight:700;height:7vw;min-height:0;">ADD</button>
+            <button id="mp-remove-btn" class="close-button" style="width:auto;padding:0 4vw;font-size:3.8vw;font-weight:700;height:7vw;min-height:0;">REMOVE</button>
+            <button id="mp-remove-confirm-btn" class="close-button" style="display:none;width:auto;padding:0 4vw;font-size:3.8vw;font-weight:700;height:7vw;min-height:0;background:#d32f2f;border-color:#d32f2f;color:#fff;">DELETE</button>
+            <button id="mp-remove-cancel-btn" class="close-button" style="display:none;width:auto;padding:0 4vw;font-size:3.8vw;font-weight:700;height:7vw;min-height:0;">CANCEL</button>
+        </div>
+        <!-- Scrollable slots list -->
+        <div id="mp-slots-container" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2vw;display:flex;flex-direction:column;gap:3vw;">
+            <!-- Rendered dynamically by JS -->
+        </div>
+    </div>
+</div>
+
+        <!-- Motion Detection Submenu -->
+        <div id="motion-submenu" class="submenu" style="display: none;">
+            <div class="submenu-content">
+                <div class="submenu-header">
+                    <h3>MOTION DETECTION</h3>
+                    <button id="motion-back" class="close-button">×</button>
+                </div>
+                <div class="submenu-list">
+                    <div class="burst-setting-item">
+                        <label for="motion-sensitivity-slider">Sensitivity: <span id="motion-sensitivity-value">Medium</span></label>
+                        <input type="range" id="motion-sensitivity-slider" min="1" max="5" value="3" step="1">
+                        <div class="burst-speed-labels">
+                            <span>Very Low</span>
+                            <span>Low</span>
+                            <span>Medium</span>
+                            <span>High</span>
+                            <span>Very High</span>
+                        </div>
+                        <p class="setting-hint">Higher sensitivity detects smaller movements.</p>
+                    </div>
+                    <div class="burst-setting-item">
+                        <label for="motion-start-delay-slider">Start Delay: <span id="motion-start-delay-value">3s</span></label>
+                        <input type="range" id="motion-start-delay-slider" min="1" max="8" value="1" step="1">
+                        <div class="burst-speed-labels">
+                            <span>3s</span>
+                            <span>10s</span>
+                            <span>30s</span>
+                            <span>1m</span>
+                            <span>5m</span>
+                            <span>10m</span>
+                            <span>15m</span>
+                            <span>30m</span>
+                        </div>
+                        <p class="setting-hint">Time to wait before motion detection starts after enabling.</p>
+                    </div>
+                    <div class="burst-setting-item">
+                        <label class="master-prompt-checkbox-label">
+                            <input type="checkbox" id="motion-continuous-enabled" class="master-prompt-checkbox">
+                            <span>Continuous Capture</span>
+                        </label>
+                        <p class="setting-hint">When enabled, continues taking photos without requiring "New Photo" button press.</p>
+                    </div>
+                    <div class="burst-setting-item">
+                        <label for="motion-cooldown-slider">Cooldown: <span id="motion-cooldown-value">2s</span></label>
+                        <input type="range" id="motion-cooldown-slider" min="1" max="10" value="2" step="1">
+                        <div class="burst-speed-labels">
+                            <span>1s</span>
+                            <span>5s</span>
+                            <span>10s</span>
+                        </div>
+                        <p class="setting-hint">Time to wait before detecting motion again after a capture.</p>
+                    </div>
+                </div>
+            </div>
+        </div>         
+
+        <!-- Visible Presets Submenu -->
+<div id="visible-presets-submenu" class="submenu" style="display: none;">
+    <div class="submenu-content">
+        <div class="submenu-header">
+    <h3>VISIBLE PRESETS (<span id="visible-presets-count">0</span>)</h3>
+    <div class="menu-nav-buttons">
+        <button id="visible-presets-jump-up" class="menu-jump-button" title="Scroll up">↑</button>
+        <button id="visible-presets-jump-down" class="menu-jump-button" title="Scroll down">↓</button>
+        <button id="visible-presets-back" class="close-button">×</button>
+    </div>
+</div>
+        <div class="submenu-list">
+            <div class="burst-setting-item" style="margin-bottom: 3vh;">
+                <div style="display: flex; gap: 2vw;">
+                    <button id="visible-presets-select-all" class="batch-control-button" style="flex: 1;">Select All</button>
+                    <button id="visible-presets-deselect-all" class="batch-control-button" style="flex: 1;">Deselect All</button>
+                </div>
+            </div>
+            <div class="filter-row">
+                <input type="text" id="visible-presets-filter" class="style-filter" placeholder="Filter presets...double click on x to clear">
+                <button class="filter-blur-btn" id="visible-presets-filter-blur-btn" title="Dismiss keyboard">×</button>
+            </div>
+            <div id="visible-presets-list" class="menu-list">
+                <!-- Presets will be dynamically added here -->
+            </div>
+        </div>
+        <div id="visible-presets-category-hint" class="visible-presets-footer" style="display: none;"></div>
+    </div>
+</div>
+
+        <!-- Preset Builder Submenu -->
+        <div id="preset-builder-submenu" class="submenu" style="display: none;">
+            <div class="submenu-content">
+                <div class="submenu-header">
+    <h3>PRESET BUILDER</h3>
+    <div class="menu-nav-buttons">
+        <button id="preset-builder-delete" class="menu-jump-button" style="display: none; background: #d32f2f;">Delete</button>
+        <button id="preset-builder-save" class="menu-jump-button">Save</button>
+        <button id="preset-builder-clear" class="menu-jump-button">Clear</button>
+        <button id="preset-builder-back" class="close-button">×</button>
+    </div>
+</div>
+                <div class="preset-builder-container">
+                    <!-- Sticky Prompt Field -->
+                    <div class="preset-builder-sticky-prompt">
+                        <textarea id="preset-builder-prompt" class="preset-builder-prompt-sticky" placeholder="Your complete AI prompt will appear here..."></textarea>
+                    </div>
+                    
+                    <div class="preset-builder-form">
+                        <!-- Preset Name -->
+                        <div class="preset-builder-field">
+                            <label for="preset-builder-name" class="preset-builder-label">Preset Name</label>
+                            <input type="text" id="preset-builder-name" class="preset-builder-input" placeholder="My Custom Preset">
+                        </div>
+
+                        <!-- Category -->
+                        <div class="preset-builder-field" style="position: relative;">
+                            <label for="preset-builder-category" class="preset-builder-label">Category</label>
+                            <input type="text" id="preset-builder-category" class="preset-builder-input" placeholder="CUSTOM, ART, HUMOR (comma-separated)">
+                            <div id="category-autocomplete" class="category-autocomplete" style="display: none;"></div>
+                        </div>
+
+                        <!-- Template Selection -->
+                        <div class="preset-builder-field">
+                            <label for="preset-builder-template" class="preset-builder-label">Prompt Template</label>
+                            <select id="preset-builder-template" class="preset-builder-select">
+                                <option value="">-- Choose a starting template --</option>
+                                <option value="transform">Transform the image</option>
+                                <option value="transform_subject">Transform the subject</option>
+                                <option value="convert">Convert the scene</option>
+                                <option value="style">Apply artistic style</option>
+                                <option value="place">Place subject in scene</option>
+                                <option value="recreate">Recreate famous work</option>
+                                <option value="render">Render as format/medium</option>
+                                <option value="make">Make subject into character</option>
+                                <option value="analyze">Analyze and process (AI utility)</option>
+                                <option value="random_even_odd">🎲 Random: Even/Odd (2 options)</option>
+                                <option value="random_last_digit">🎲 Random: Last Digit (2-10 options)</option>
+                                <option value="random_last_two">🎲 Random: Last Two Digits (11-100 options)</option>
+                                <option value="random_last_three">🎲 Random: Last Three Digits (100+ options)</option>
+                                <option value="custom">Start from scratch</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Collapsible Chip Sections -->
+                        <div class="preset-builder-field">
+                            <div class="chip-section">
+                                <button class="chip-section-header" data-section="preservation">
+                                    <span>Subject Preservation</span>
+                                    <span class="chip-section-arrow">›</span>
+                                </button>
+                                <div class="chip-section-content" id="section-preservation" style="display: none;">
+                                    <div class="preset-builder-chips">
+                                        <button class="preset-chip" data-text="Preserve the subject's recognizable facial features, proportions, and identity. ">Preserve Identity</button>
+                                        <button class="preset-chip" data-text="Preserve the subject's recognizable facial structure and identity. ">Preserve Face</button>
+                                        <button class="preset-chip" data-text="Preserve the subject's recognizable facial features, expression, and identity. ">Preserve Expression</button>
+                                        <button class="preset-chip" data-text="Preserve the subject's body proportions and personality. ">Preserve Proportions</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chip-section">
+                                <button class="chip-section-header" data-section="quality">
+                                    <span>Visual Quality</span>
+                                    <span class="chip-section-arrow">›</span>
+                                </button>
+                                <div class="chip-section-content" id="section-quality" style="display: none;">
+                                    <div class="preset-builder-chips">
+                                        <button class="preset-chip" data-text="Make it photorealistic. ">Photorealistic</button>
+                                        <button class="preset-chip" data-text="Use realistic lighting, depth, and perspective. ">Realistic Lighting</button>
+                                        <button class="preset-chip" data-text="Use dramatic lighting, shadows, and atmospheric effects. ">Dramatic Lighting</button>
+                                        <button class="preset-chip" data-text="Use soft, cinematic lighting with shallow depth of field. ">Cinematic Lighting</button>
+                                        <button class="preset-chip" data-text="Use realistic shadows and reflections. ">Shadows & Reflections</button>
+                                        <button class="preset-chip" data-text="Use high-key lighting and realistic textures. ">High-Key Lighting</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chip-section">
+                                <button class="chip-section-header" data-section="color">
+                                    <span>Color & Tone</span>
+                                    <span class="chip-section-arrow">›</span>
+                                </button>
+                                <div class="chip-section-content" id="section-color" style="display: none;">
+                                    <div class="preset-builder-chips">
+                                        <button class="preset-chip" data-text="Use vibrant, bold colors. ">Vibrant Colors</button>
+                                        <button class="preset-chip" data-text="Use muted, desaturated tones. ">Muted Tones</button>
+                                        <button class="preset-chip" data-text="Use realistic, natural colors. ">Natural Colors</button>
+                                        <button class="preset-chip" data-text="Use warm, luminous tones. ">Warm Tones</button>
+                                        <button class="preset-chip" data-text="Use subtle color palettes with detailed textures. ">Subtle Palette</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chip-section">
+                                <button class="chip-section-header" data-section="composition">
+                                    <span>Composition & Detail</span>
+                                    <span class="chip-section-arrow">›</span>
+                                </button>
+                                <div class="chip-section-content" id="section-composition" style="display: none;">
+                                    <div class="preset-builder-chips">
+                                        <button class="preset-chip" data-text="Optimize for small screens with clear composition and readable details. ">Small Screen Optimized</button>
+                                        <button class="preset-chip" data-text="Use clean composition with bold shapes and immediate readability. ">Bold Composition</button>
+                                        <button class="preset-chip" data-text="Use dynamic composition with expressive energy. ">Dynamic Composition</button>
+                                        <button class="preset-chip" data-text="Use shallow depth of field with soft focus. ">Shallow Depth</button>
+                                        <button class="preset-chip" data-text="High detail with sharp focus throughout. ">High Detail</button>
+                                        <button class="preset-chip" data-text="Use realistic scale, depth, and immersion. ">Realistic Scale</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chip-section">
+                                <button class="chip-section-header" data-section="integration">
+                                    <span>Integration & Context</span>
+                                    <span class="chip-section-arrow">›</span>
+                                </button>
+                                <div class="chip-section-content" id="section-integration" style="display: none;">
+                                    <div class="preset-builder-chips">
+                                        <button class="preset-chip" data-text="Match lighting, perspective, and camera style of the environment. ">Match Environment</button>
+                                        <button class="preset-chip" data-text="Integrate naturally into the scene with consistent lighting. ">Natural Integration</button>
+                                        <button class="preset-chip" data-text="Include environmental context and atmospheric effects. ">Add Context</button>
+                                        <button class="preset-chip" data-text="Blend naturally into the era's aesthetic. ">Period Authentic</button>
+                                        <button class="preset-chip" data-text="Ensure the subject feels fully integrated into the world. ">Full Integration</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chip-section">
+                                <button class="chip-section-header" data-section="texture">
+                                    <span>Texture & Materials</span>
+                                    <span class="chip-section-arrow">›</span>
+                                </button>
+                                <div class="chip-section-content" id="section-texture" style="display: none;">
+                                    <div class="preset-builder-chips">
+                                        <button class="preset-chip" data-text="Use realistic textures and materials. ">Realistic Textures</button>
+                                        <button class="preset-chip" data-text="Use realistic toy textures with reflections. ">Toy Textures</button>
+                                        <button class="preset-chip" data-text="Use painterly texture with visible brushstrokes. ">Painterly Texture</button>
+                                        <button class="preset-chip" data-text="Use smooth, polished surfaces. ">Smooth Surfaces</button>
+                                        <button class="preset-chip" data-text="Use weathered, aged appearance. ">Aged/Weathered</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chip-section">
+                                <button class="chip-section-header" data-section="environment">
+                                    <span>Environment & Atmosphere</span>
+                                    <span class="chip-section-arrow">›</span>
+                                </button>
+                                <div class="chip-section-content" id="section-environment" style="display: none;">
+                                    <div class="preset-builder-chips">
+                                        <button class="preset-chip" data-text="Place the subject in a realistic environment with proper lighting and shadows. ">Add Environment</button>
+                                        <button class="preset-chip" data-text="Include atmospheric effects and environmental context. ">Atmospheric Effects</button>
+                                        <button class="preset-chip" data-text="Use appropriate background that supports the scene. ">Contextual Background</button>
+                                        <button class="preset-chip" data-text="Create a cinematic atmosphere with depth and mood. ">Cinematic Atmosphere</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chip-section">
+                                <button class="chip-section-header" data-section="technical">
+                                    <span>Technical Instructions</span>
+                                    <span class="chip-section-arrow">›</span>
+                                </button>
+                                <div class="chip-section-content" id="section-technical" style="display: none;">
+                                    <div class="preset-builder-chips">
+                                        <button class="preset-chip" data-text="Render with photorealistic detail and accurate materials. ">Photorealistic Render</button>
+                                        <button class="preset-chip" data-text="Use consistent perspective and accurate proportions throughout. ">Accurate Perspective</button>
+                                        <button class="preset-chip" data-text="Ensure all elements are properly scaled and integrated. ">Proper Scale</button>
+                                        <button class="preset-chip" data-text="Maintain anatomical accuracy and realistic body proportions. ">Anatomically Accurate</button>
+                                        <button class="preset-chip" data-text="Apply physically accurate lighting and shadow behavior. ">Physically Accurate</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chip-section">
+                                <button class="chip-section-header" data-section="output">
+                                    <span>Output Quality</span>
+                                    <span class="chip-section-arrow">›</span>
+                                </button>
+                                <div class="chip-section-content" id="section-output" style="display: none;">
+                                    <div class="preset-builder-chips">
+                                        <button class="preset-chip" data-text="High detail, sharp focus. ">High Detail</button>
+                                        <button class="preset-chip" data-text="Professional quality, clean composition. ">Professional Quality</button>
+                                        <button class="preset-chip" data-text="Artistic interpretation, painterly. ">Artistic/Painterly</button>
+                                        <button class="preset-chip" data-text="Stylized, exaggerated features. ">Stylized/Exaggerated</button>
+                                        <button class="preset-chip" data-text="Realistic, natural appearance. ">Realistic/Natural</button>
+                                    </div>
+                                </div>
+                            </div>
+                         </div>
+<!-- Randomize Options Toggle -->
+                    <div class="preset-builder-field" style="margin-top: 12px;">
+                        <label class="preset-builder-label">
+                            <input type="checkbox" id="preset-builder-randomize" style="margin-right: 8px;">
+                            Enable Random Options
+                        </label>
+                        <div style="font-size: 11px; color: #888; margin-top: 4px;">
+                            Check this if preset has options that should be randomly selected
+                        </div>
+                    </div>
+
+                    <!-- Selection Type -->
+                    <div class="preset-builder-field" id="selection-type-container" style="display: none;">
+                        <label class="preset-builder-label">Selection Type</label>
+                        <select id="preset-builder-selection-type" class="preset-builder-select">
+                            <option value="single">Single Selection (one choice from list)</option>
+                            <option value="multi">Multi-Selection (choose from multiple groups)</option>
+                        </select>
+                    </div>
+
+                    <!-- Single Selection Options -->
+                    <div class="preset-builder-field" id="single-options-container" style="display: none;">
+                        <label class="preset-builder-label">Options List</label>
+                        <div id="single-options-list" style="margin-top: 8px;"></div>
+                        <button type="button" id="add-single-option" style="margin-top: 6px; padding: 0 3vw; height: 5vw; min-height: 22px; background: #4CAF50; color: white; border: none; border-radius: 2vw; cursor: pointer; font-size: 3vw; font-weight: bold; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
+                            + Add Option
+                        </button>
+                    </div>
+
+                    <!-- Multi-Selection Option Groups -->
+                    <div class="preset-builder-field" id="multi-options-container" style="display: none;">
+                        <label class="preset-builder-label">Option Groups</label>
+                        <div id="multi-options-groups" style="margin-top: 8px;"></div>
+                        <button type="button" id="add-option-group" style="margin-top: 6px; padding: 0 3vw; height: 5vw; min-height: 22px; background: #4CAF50; color: white; border: none; border-radius: 2vw; cursor: pointer; font-size: 3vw; font-weight: bold; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
+                            + Add Group
+                        </button>
+                    </div>
+
+                    <!-- Additional Instructions -->
+                    <div class="preset-builder-field" style="margin-top: 12px;">
+                        <label class="preset-builder-label">Additional Instructions (CRITICAL/MANDATORY rules)</label>
+                        <textarea id="preset-builder-additional" class="preset-builder-input" style="min-height: 120px; font-family: monospace; font-size: 12px;" placeholder="CRITICAL RULES:&#10;• Rule 1&#10;• Rule 2&#10;&#10;MANDATORY:&#10;• Requirement 1"></textarea>
+                    </div>
+
+                        <!-- Prompt Tips -->
+                        <div class="preset-builder-tips">
+                            <p class="preset-builder-tip-title">💡 Prompt Tips:</p>
+                            <ul class="preset-builder-tip-list">
+                                <li>Be specific about visual details</li>
+                                <li>Include style references when relevant</li>
+                                <li>Mention "preserve subject identity" if needed</li>
+                                <li>Specify "photorealistic" or artistic style</li>
+                                <li>Consider small screen clarity</li>
+                                <li><strong>Random Selection:</strong> Use 🎲 templates for variety across photos</li>
+                                <li><strong>Single Selection:</strong> Enable Random Options and choose Single Selection to add a list of options — one will be randomly picked each time the preset runs or you can manually select the options if manually select options is enabled in the settings</li>
+                                <li><strong>Multi-Selection:</strong> Use Multi-Selection to create multiple option groups — one option is randomly or manually picked from each group, allowing combinations across categories (e.g. style + setting + mood)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Import Resolution Submenu -->
+        <div id="import-resolution-submenu" class="submenu" style="display: none;">
+            <div class="submenu-content">
+                <div class="submenu-header">
+                    <h3>IMPORT SETTINGS</h3>
+                    <button id="import-resolution-back" class="close-button">×</button>
+                </div>
+                <div class="submenu-list">
+                    <!-- Import Resolution List -->
+                    <h4 style="padding: 2vw; color: #FE5F00; font-size: 4vw;">Import Resolution</h4>
+                    <div id="import-resolution-list">
+                        <!-- Import resolution options will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tutorial Submenu -->
+        <div id="tutorial-submenu" class="submenu" style="display: none;">
+            <div class="submenu-content">
+                <div class="submenu-header">
+                    <h3>TUTORIAL</h3>
+                    <div class="menu-nav-buttons">
+                        <button id="back-to-glossary" class="menu-jump-button" style="display: none; margin-right: auto;">Index</button>
+                        <button id="tutorial-back" class="close-button">×</button>
+                    </div>
+                </div>
+                <!-- Glossary Menu -->
+                <div id="tutorial-glossary" class="tutorial-glossary">
+                    <h4 class="glossary-title">Quick Navigation</h4>
+                    <button id="start-guided-tour" style="display:block;width:100%;margin-bottom:2vw;padding:2vw;background:#FE5F00;color:#000;border:none;border-radius:2vw;font-size:4vw;font-weight:700;cursor:pointer;">▶ Start Audio Guided Tour</button>
+                    <div class="glossary-items">
+                        <button class="glossary-item" data-section="navigating">📖 Navigating the Tutorial</button>
+                        <button class="glossary-item" data-section="getting-started">🚀 Getting Started</button>
+                        <button class="glossary-item" data-section="phones">📱 Phones &amp; Computers</button>
+                        <button class="glossary-item" data-section="basic-controls">📸 Basic Controls</button>
+                        <button class="glossary-item" data-section="ai-presets">✨ AI Presets</button>
+                        <button class="glossary-item" data-section="special-modes">🎯 Special Modes</button>
+                        <button class="glossary-item" data-section="gallery-features">🖼️ Gallery Features</button>
+                        <button class="glossary-item" data-section="uploading-images">📥 Uploading Images</button>
+                        <button class="glossary-item" data-section="edit-image">✏️ Edit Image Features</button>
+                        <button class="glossary-item" data-section="settings">⚙️ Settings</button>
+                        <button class="glossary-item" data-section="tips-tricks">💡 Tips & Tricks</button>
+                        <button class="glossary-item" data-section="advanced-features">🔧 Advanced Features</button>
+                        <button class="glossary-item" data-section="troubleshooting">🔍 Troubleshooting</button>
+                    </div>
+                </div>
+                <!-- Tutorial Content -->
+                <div id="tutorial-content-area" class="tutorial-content-area" style="display: none;">
+                <!-- Tutorial Search Bar (sticky) -->
+                <div id="tutorial-search-bar" style="position:sticky;top:0;background:#1a1a1a;z-index:10;padding:3px 6px 3px 6px;border-bottom:1px solid #333;">
+                  <div class="filter-row" style="margin:0;gap:2vw;">
+                    <input type="text" id="tutorial-search-input" class="style-filter" placeholder="Search tutorial..." style="margin:0;height:24px;font-size:12px;flex:0 1 60%;min-width:0;">
+                    <button id="tutorial-search-prev" title="Previous result">‹</button>
+                    <button id="tutorial-search-next" title="Next result">›</button>
+                    <button id="tutorial-search-blur" class="filter-blur-btn" title="Dismiss keyboard / clear" style="margin-left:auto;">×</button>
+                  </div>
+                  <div id="tutorial-search-status" style="font-size:10px;color:#888;min-height:12px;padding-left:2px;line-height:1.2;"></div>
+                </div>
+                <div class="submenu-list tutorial-content">
+                    
+                    <!-- Getting Started -->
+                    <div id="section-navigating" class="tutorial-section">
+                        <h4 class="tutorial-heading">📖 Navigating the Tutorial</h4>
+                        <p class="tutorial-text">
+                            <strong>Opening a section:</strong> Tap any section heading to open it. Tap the same heading again to close it. Only the section you choose from the list above stays open, so you never have to scroll past chapters you did not ask for.<br><br>
+
+                            <strong>Closing without scrolling back:</strong> Some sections are long. Rather than scrolling all the way up to the heading, hard press anywhere on the text and the section closes for you.<br><br>
+
+                            <strong>▸ Show me buttons:</strong> Throughout the tutorial you will see small orange <em>Show me</em> buttons beside a feature's name. Tap one and the program leaves the tutorial, opens the screen that feature lives on, and makes the button pulse bright orange for a few seconds so you can see exactly which one it is.<br><br>
+
+                            <strong>Coming back:</strong> While a Show me is running the rest of the program is paused — tap anywhere at all and you are returned to the tutorial, on the exact line you were reading.<br><br>
+
+                            <strong>Buttons that need a photo:</strong> A few features live on the image viewer, which only exists once a photo is open. For those, the Show me takes you to the gallery and a small banner says <em>Tap a photo to open it</em>. Open any photo and the button starts pulsing. If your gallery is still empty, the tutorial tells you to take a photo first.<br><br>
+
+                            <strong>Searching:</strong> Use the search bar at the top to find any word in the tutorial. Sections containing a match open automatically, and the arrows step you through the results.
+                        </p>
+                    </div>
+
+                    <div id="section-getting-started" class="tutorial-section">
+                        <h4 class="tutorial-heading">🚀 Getting Started</h4>
+                        <p class="tutorial-text">
+                            Magic Kamera MDRE is a powerful plugin for the Rabbit r1 that transforms your photos with many AI-powered presets. Point, shoot, and watch your images come to life with artistic styles, effects, and transformations. Customize captured photos to create your own presets or re-prompt captured photos. You can do things you cannot do with regular Magic Camera (eg. zoom in/out, import photos, combine photos, layer presets, re-prompt photos, timer and burst).  Magic Kamera can also work as a security device with motion detection. A collaboration between M Domko, Ron G, SimonB, Orville, WWTV, PixelsandFrames and RabbitJesus(JET).
+                        </p>
+                    </div>
+
+                    <!-- Basic Controls -->
+                   <div id="section-phones" class="tutorial-section">
+                        <h4 class="tutorial-heading">📱 Phones &amp; Computers</h4>
+                        <p class="tutorial-text">
+                            Magic Kamera runs on the rabbit r1, Android phones (including Samsung Galaxy), iPhones and computers. Every feature works everywhere; only the controls and the AI engine change.<br><br>
+                            <strong>Where the magic happens:</strong> On the r1, photos go to rabbit's own image AI and land in your Rabbit Hole and Magic Gallery, free, as always. On phones and computers Magic Kamera uses one of four AI artists and saves the finished picture straight into your Magic Kamera gallery, next to the original.<br><br>
+                            <strong>✨ Switching AI:</strong> Tap the ✨ button above the shutter and pick Gemini (Google), ChatGPT (OpenAI), Grok (xAI) or FLUX (Cloudflare). The next photo uses that artist. Photos already waiting keep the artist they were sent with.<br><br>
+                            <strong>Free with Puter:</strong> Gemini, ChatGPT and Grok are free through Puter. In Settings › ✨ AI Engine tap Connect Puter (free) and sign in once on each device. Every Puter account gets a free monthly allowance shared by all three.<br><br>
+                            <strong>Free daily FLUX:</strong> FLUX runs on your own free Cloudflare worker (see SETUP_GUIDE in the project) and gives you a few free photos every day, reset each night. When the Puter allowance runs out, photos switch to FLUX automatically.<br><br>
+                            <strong>Your own key (optional, paid):</strong> Each of Gemini, ChatGPT and Grok can instead use your own paid API key: pick its tab in AI Engine and choose My own key. ChatGPT and Grok keys also need your Cloudflare worker.<br><br>
+                            <strong>Setting up another phone:</strong> In AI Engine tap Show QR code, then on the other device tap Scan QR code (or Copy code / Paste code). Everything copies over except the Puter sign-in.<br><br>
+                            <strong>Shutter (replaces the side button):</strong> Tap the big shutter to take a photo — it does everything the side button does on the camera screen, including Timer, Burst, Motion Detection, Multi, Layer and Combine. Hold the shutter, or the 🎙️ mic, to speak a preset; release to take the photo. If your phone can't listen, a box opens so you can type the preset instead.<br><br>
+                            <strong>‹ › and swiping (replace the scroll wheel):</strong> Tap the arrows or swipe the preset name sideways to change presets. Tap the preset name to open the full preset menu. Everywhere else, scroll lists with your finger.<br><br>
+                            <strong>✨ AI darkroom:</strong> The sparkle button left of the shutter shows photos the AI is still developing — the shutter ring glows violet while one is in progress. Photos wait safely here if you are offline or Google is busy, and send on their own later. If one is stopped by a content filter, switch to another artist and tap Retry, or tap Edit prompt to reword it.<br><br>
+                            <strong>Import from your phone:</strong> In the gallery tap Import, then 🖼️ Choose from Photos to pick one or many pictures. QR import still works too. The same button appears when adding preview images in Preset File Settings.<br><br>
+                            <strong>💾 SAVE / 📲 SAVE:</strong> In the image viewer, SAVE sends the photo to your phone's photo library (on iPhone choose Save Image from the share sheet). EXPORT to gofile.io still works for sharing with other devices.<br><br>
+                            <strong>Install it like an app:</strong> iPhone — in Safari tap Share, then Add to Home Screen. Android — open the browser menu (⋮) and tap Install app or Add to Home screen. It then opens full screen and works with a weak signal.<br><br>
+                            <strong>Computers:</strong> Space bar = side button (hold Space to speak a preset), ↑ ↓ = scroll wheel. On large screens the app appears as a phone-sized window.
+                        </p>
+                    </div>
+
+                   <div id="section-basic-controls" class="tutorial-section">
+                        <h4 class="tutorial-heading">📸 Basic Controls</h4>
+                        <p class="tutorial-text">
+                            <strong>Press Side Button:</strong> Take a photo. Click side button to take a picture with a selected preset or long press the side button to speak your preset.<br>
+                            <strong>Scroll Wheel Up/Down:</strong> Change visible AI presets<br>
+                            <strong>Camera Button (📷):</strong> Switch between front (selfie)/back camera<br>
+                            <strong>Menu Button (☰):</strong> Access settings and presets. The main menu has a settings button (⚙️) to access settings and a <strong>+</strong> button in the header to build new presets with the Preset Builder.<br>
+                            <strong>Gallery Button (🖼️):</strong> View/Modify/Delete saved photos and re-prompt.<br>
+                            <strong>New Photo Button:</strong> Appears with a preview of the captured image. Return to live camera after capture by pressing the NEW PHOTO button. Can also be done with side button. Click side button to take a picture with a selected preset or long press the side button to speak your preset.
+                        </p>
+                    </div>
+
+                    <!-- AI Presets -->
+                   <div id="section-ai-presets" class="tutorial-section">
+                        <h4 class="tutorial-heading">✨ AI Presets</h4>
+                        <p class="tutorial-text">
+                            Browse <span id="tutorial-preset-count">800</span> unique and fun AI presets! We are constantly updating and adding presets. Scroll through styles like Impressionism, Cyberpunk, Anime Art, Watercolor, Caricature, and much more. The current preset name appears at the bottom of the main screen. Each preset transforms your photo with a specific artistic style or effect. Some presets are created to truly randomize(using the RonDom Method©) options within the preset and you can also enable MANUALLY SELECT OPTIONS to select which of the options you want to create in the final image.<br>
+                        <strong>🔊 Hear Preset Info:</strong> When browsing presets in the IMPORT PRESETS menu, tap any preset ONCE to open the description of the preset and then hard press while the description is visible to hear its description read aloud. Use the 🔊 mute button in the header to toggle audio on or off.
+</p>
+                    </div>
+
+                    <!-- Special Modes -->
+                    <div id="section-special-modes" class="tutorial-section">
+                        <h4 class="tutorial-heading">🎯 Special Modes (Right Carousel)</h4>
+                        <h5 style="color: #ffffff; font-style: italic; margin-bottom: 10px; font-size: 6vw; font-weight: 700;">
+    *Single click (Default) on the main camera screen to hide/reveal buttons*
+</h5>
+                        <p class="tutorial-text">
+                            <strong>🎲 Random Mode:</strong> Surprises you with a random preset for each photo, selecting from favorites only if any favorites are selected. If no favorites are selected, it selects from all visible presets.<br>
+                            <strong>⏱️ Timer Mode:</strong> Set a countdown (3-10s) and optional repeat intervals<br>
+                            <strong>📸⚡ Burst Mode:</strong> Capture 2-10 photos rapidly (slow/medium/fast)<br>
+                            <strong>👁️ Motion Detection:</strong> Automatically captures when movement is detected. Interval settings for repeat capture. Repeat capture is default. You must uncheck repeat capture to do single capture. Select start delay from 3 seconds to 30 minutes. This mode triggers when you press the eye icon and activates/starts when you press the side button. Motion detection deactivates/stops when you press the eye icon again. The eye pulses if motion detection is triggered.<br>
+                            <strong>🎞️ Multi Preset:</strong> Select up to 20 presets to apply to a single photo in sequence. Tap the 🎞️ MULTI button in the carousel to open the preset selector. Choose your presets and tap Apply Selected. The footer and screen will show MULTI PRESETS while active. When you take a photo, all selected presets are queued and sent one by one with a 3 second interval between each. Works with Timer Mode. Cannot be used with Burst, Motion Detection, Random Mode, or No Magic Mode. If Manually Select Options is enabled, you will be prompted to choose options for each selected preset before the photo is taken (If you click CANCEL, it will randomize your option); on later photos you'll be asked whether to reuse the same options. Multi preset stays active for as many photos as you like — tap the lit 🎞️ MULTI button to turn it off. Triple clicking the x next to the text field clears the selected picks.<br>
+                            <strong>🖼️🖼️ Combine images:</strong> Works with either a selected preset or by speaking your preset. Take a picture of two images to combine them to feed to r1 thereby creating AI generated images from two images. Only works with random mode or multi-select presets mode in main camera screen.<br>
+                            <strong>📑 Layer presets:</strong> Select up to 5 presets to combine and apply to a photo. Tap the 📑 LAYER button in the carousel to open the preset selector. Choose your presets starting with the primary (or dominant) layer. Then select up to 4 more presets to add as layers to that primary preset. Once you finish selecting, tap Apply Selected. Cannot be used with Random Mode or No Magic Mode. If Manually Select Options is enabled, you will be prompted to choose options for each selected preset before the photo is taken; on later photos you'll be asked whether to reuse the same options. Once Layer is enabled, it keeps applying the same chosen layers until it is disabled.<br>
+                            <strong>📝 MASTER and 🎛️ OPTIONS Buttons (Left Carousel):</strong> Below the Menu (☰) button on the left side within a carousel(which also includes the MENU (☰) and GALLERY (🖼️) Buttons). The MASTER button (📝) accesses Master Prompt settings. Glows green when enabled. The OPTIONS (🎛️) button toggles Manually Select Options mode on or off. Glows green when enabled. All the camera buttons (except for the switch camera (📷) button) are in carousels and are visible by default. However, you can hide them (except for the switch camera (📷) button) by single clicking on the main camera screen to hide/reveal buttons. This may be adjusted in the Button Settings subsection within settings.<br><br>
+                        </p>
+                    </div>
+
+                    <!-- Gallery Features -->
+                    <div id="section-gallery-features" class="tutorial-section">
+                        <h4 class="tutorial-heading">🖼️ Gallery Features</h4>
+                        <p class="tutorial-text">
+                            <strong>Import Photos:</strong> Click the Import button in the gallery list view (full instructions under Uploading Images below).<br><br>
+
+                            <strong>Batch Operations:</strong> Select multiple images to apply one preset, export them, or delete in bulk. Click the Select button to enable. After you send photos with Preset, they stay selected, so you can click Preset again to send them again with the same or a different preset. Click Done when you are finished. You may also combine images if you choose two to six images. Make sure to click DONE when finished.<br><br>
+
+                            <strong>Batch Operations-Combine:</strong> Select two to six images to combine them to feed to r1 thereby creating AI generated images from several of your gallery saved images. Click the Select button. Select the images in the order you want them (the first one you tap is Subject A) and click Combine. Two images are placed side by side; three or more are arranged in rows. It will open up the Combined Image Viewer to prompt them and edit them. If you do not edit the combined picture and then save, it will be deleted after you exit the Combined Image Viewer. Saving an edited combined picture saves it to your gallery as a new image.<br><br>
+
+                            <strong>Batch Operations-Export:</strong> Download several photos to your phone at once. Click the Select button, select the photos you want (or Select All), and click the blue Export button. Selecting a folder includes every photo inside it. The photos upload together to one gofile.io folder, and one QR code appears. Scan it with your phone's camera to open the folder and download the photos. Download them soon, because the link does not last forever.<br><br>
+
+                            <strong>🔀 Sort &amp; Filter (SORT button):</strong> Tap the SORT button (to the right of the Start and End buttons) to choose whether images are sorted by Newest First or Oldest First. Filter by date range using the Start and End buttons. <br><br>
+
+                            <strong>📁+ New Folder:</strong> Create a new folder to organize your saved images. Name the folder and save. Once the folder is created, long press on the folder to edit the name. Images may be moved by clicking select, selecting all the images you want to move, then long pressing the last image. A modal will appear allowing you to choose the folder where to move the image (or select gallery to move the image back to the gallery).<br><br>
+
+                            <strong>Turning Pages:</strong> When you have more images than fit on one screen, the gallery splits them into pages. <strong>Swipe left</strong> anywhere on the grid to go to the next page, and <strong>swipe right</strong> to go back to the previous one. You may also use the Prev and Next buttons at the bottom.<br><br>
+
+                            <strong>View Photos:</strong> Tap any image to view it full-screen. The viewer is redesigned to give your photo maximum screen space. Touch swipe up or down to cycle through other images within the gallery root directory or user folder.<br><br>
+
+                            <strong>Preset Header:</strong> At the very top of the image viewer, a header shows the name of the currently loaded preset. If no preset is loaded it reads NO PRESET LOADED. If a preset is loaded, tap the header to read and hear the preset name and the first sentence of its description. <br><br>
+
+                            <strong>Delete (🗑️) and Close (×):</strong> Delete button, located at the top-left, deletes the selected image, Close (x) button, located at the top-right, closes the single image viewer. <br><br>
+
+                            <strong>Master and Options Buttons:</strong> Located below the delete button on the left side within a carousel. The MASTER button accesses Master Prompt settings. Glows green when enabled. The OPTIONS button toggles Manually Select Options mode on or off. Glows green when enabled. These buttons are visible by default. However, you can hide them by single clicking the screen. Single click again to reveal them. This is the default setting and may be adjusted in the Button Settings submenu within the settings<br><br>
+
+                            <strong>Edit and Export Images:</strong> The image viewer screen right carousel contains four buttons — ✏️ EDIT (opens the image editor), 📤 EXPORT (uploads to gofile.io), 📑 LAYER (combine and apply multiple presets to a single image), and 🎲 GAME (play a preset as a game against the program). For LAYER, select primary preset and then add up to 4 more layers (5 in all). Single click (default) on the image viewer screen to hide the carousels.<br><br>
+
+                            <strong>🎲 GAME — Play Against the Program:</strong> The last button in the right carousel turns a game preset into a round of person versus machine. Tap 🎲 GAME to open. Pick a Game, choose a game, then choose your options and tap Play. The program makes its own secret pick, your photo is transformed accordingly, and the finished image shows the result along with your picks and the answer.<br>
+
+                            Every game preset also works as an ordinary preset. Used normally from LOAD or MULTI it simply performs its transformation with no game text at all — the game only runs when you go in through the 🎲 GAME button.<br><br>
+
+                            <strong>Build Your Own Game List:</strong> At the bottom of the Pick a Game screen are two buttons.<br>
+                            • <strong>ADD:</strong> Shows every preset in your library that carries the GAME category and is not already on the list. Tap the preset you want, then tap Apply.<br>
+                            • <strong>REMOVE:</strong> Shows only the games you added yourself. Tap one, then tap Apply, and it leaves the list. This removes the name from the game list only — <strong>the preset itself is never deleted</strong>, so you can still use it normally or add it back later.<br>
+
+                            <strong>🛠️ Turning Your Own Preset Into a Game:</strong> Two things are required in the preset.<br>
+                            <strong>1. Add GAME to the categories</strong> so the preset appears in the ADD list:<br>
+                            &nbsp;&nbsp;&nbsp;<code>"category": ["ART", "GAME"]</code><br>
+                            <strong>2. Choose a game engine.</strong> The program works out which engine to use from the keys you include — there is no separate setting to change. Pick one of the four:<br><br>
+
+                            • <strong>Matching game (like CLUE)</strong> — the program secretly picks one option from every group and you have to match them all. Requires only <code>optionGroups</code>. Do not include <code>gameType</code> or <code>gameRoster</code>.<br><br>
+
+                            • <strong>Named answer game (like GUESS WHO or BATTLESHIP)</strong> — the program secretly picks a named character or item from a list, and the final image names it. Requires <code>optionGroups</code> plus a <code>gameRoster</code>. Each roster entry needs a <code>name</code>, plus one key for every option group. <strong>The key must match the group title exactly, letter for letter</strong>, and the value must match one of that group's option texts exactly — otherwise the trait quietly falls back to the first option.<br>
+                            &nbsp;&nbsp;&nbsp;<code>"gameRoster": [ { "name": "OLIVER", "GENDER": "Male", "HAT": "No Hat" } ]</code><br><br>
+
+                            • <strong>Word game (like WORDLE)</strong> — the program picks a real word and colours your letters green, yellow or grey. Requires <code>"gameType": "wordle"</code>, one option group per letter, and a <code>gameRoster</code> where each entry's <code>name</code> is the whole word.<br><br>
+
+                            • <strong>Beats game (like ROCK PAPER SCISSORS LIZARD SPOCK)</strong> — you win by <em>beating</em> the program, not by matching it, and there are three outcomes: win, lose or tie. Requires <code>"gameType": "beats"</code>, a <code>beats</code> map listing what each option defeats, and <strong>exactly one option group</strong>. With two or more groups it silently reverts to a matching game.<br>
+                            &nbsp;&nbsp;&nbsp;<code>"beats": { "Rock": ["Scissors", "Lizard"], "Paper": ["Rock", "Spock"] }</code><br><br>
+
+                            <strong>Optional — your own win and lose words:</strong> Add a <code>verdicts</code> key to replace WINNER and LOSER with anything you like. Beats games always use WINNER, LOSER and TIE.<br>
+                            &nbsp;&nbsp;&nbsp;<code>"verdicts": { "win": "JACKPOT!", "lose": "BUST!" }</code><br><br>
+
+                            <strong>Write the result into the image:</strong> In game mode the program appends a section headed <code>=== GAME RESULT ===</code> to your prompt, containing the verdict, the player's guess and the correct answer. Add a line to your preset's <code>additionalInstructions</code> telling the AI to display that section, so the finished picture actually shows whether you won.<br><br>
+
+                            <strong>Upload to gofile.io:</strong> Use the Export button in the carousel inside the image viewer. Link expires after 24 hours. Mainly useful in No Magic Mode (because in No Magic Mode, images are not sent to the rabbit hole). To export several photos at once, use Batch Operations-Export instead.<br><br>
+
+                            <strong>Bottom Bar — Four Buttons:</strong><br>
+                            • <strong>PROMPT:</strong> Opens an editor based on whether a preset is loaded. If no preset is loaded, opens the Preset Builder so you can create a new preset.<br>
+                            • <strong>LOAD:</strong> Opens the preset selector so you can choose a preset to apply to this image.<br>
+                            • <strong>MULTI:</strong> Opens the multi-preset selector to apply several presets in sequence to this image. If Manually Select Options is enabled, you will be prompted to choose options for each selected preset before the photo is taken (If you click CANCEL, it will randomize your option). Triple click the x next to the text field to clear selected picks.<br>
+                            • <strong>✨ MAGIC:</strong> Sends the image for AI transformation using the loaded preset. If no preset is loaded and nothing has been entered, it picks a random preset automatically.                           
+                        </p>
+                    </div>
+
+                    <!-- Uploading Images -->
+                    <div id="section-uploading-images" class="tutorial-section">
+                        <h4 class="tutorial-heading">📥 Uploading Images</h4>
+                        <p class="tutorial-text">
+                            You can import images from the web directly into your gallery using QR codes (special thanks to WWTV). Here's how:<br><br>
+                            <strong>Step-by-Step Process:</strong><br>
+                            1. Upload your image you want imported to <strong>catbox.moe</strong> (free, no account needed)<br>
+                            2. Copy the <strong>direct link</strong> (must end in .png, .jpg, .jpeg, .gif, or .webp)<br>
+                            3. Go to <strong>qr-code-generator.com</strong> and paste the direct link<br>
+                            4. Generate and download/display the QR code<br>
+                            5. Go to menu (☰)/settings (⚙️) in the Magic Kamera plugin<br>
+                            6. Select the resolution of the image under Import Settings<br>
+                            7. Exit settings and menu<br>  
+                            8. Go to gallery (🖼️)<br>
+                            9. <strong>Press the Import button</strong><br>
+                            10. Press the Scan QR Code button<br>
+                            11. Point your R1 camera at the QR code<br>
+                            12. Wait a few...the modal will close and the image will be optimized and saved to your gallery!<br><br>
+                            
+                            <strong>⚠️ IMPORTANT - Verify Your Link:</strong><br>
+                            Before generating the QR code, paste the link into a browser:<br>
+                            ✅ <strong>GOOD:</strong> Shows ONLY the image (no webpage around it) - will work!<br>
+                            ❌ <strong>BAD:</strong> Shows a webpage with the image embedded - won't work!<br><br>
+                            <strong>Notes:</strong><br>
+                            • Imported images are automatically default resized to 640x480 for optimal storage (changed in the settings/Import Settings)<br>
+                            • Images are saved to your gallery just like captured photos<br>
+                            • You can apply AI presets to imported images just like captured photos<br><br>
+                            <strong>Importing Several Photos at Once:</strong><br>
+                            One QR code can hold several direct links. Upload all your photos to catbox.moe, copy each direct link, and paste them all into the QR code generator on one line with a space between each link (choose the <strong>Text</strong> type, not Website URL). Scan it once with Import and every photo is saved to your gallery. Keep it to about 10 links per QR code, because more links make the code harder for the R1 camera to read. If a link fails, the rest still import, and a message tells you how many worked.
+                        </p>
+                    </div>
+             
+                    <!-- Edit Image Features -->
+                    <div id="section-edit-image" class="tutorial-section">
+                        <h4 class="tutorial-heading">✏️ Edit Image Features</h4>
+                        <p class="tutorial-text">
+                            <strong>How to Access:</strong> While viewing any photo in full-screen, tap the ✏️ EDIT button. Single click (default) on the screen to hide.<br><br>
+                            
+                            <strong>Available Tools:</strong><br>
+                            The image editor provides several professional editing tools located on the right side of the screen:<br><br>
+
+                            <strong>✏️ Draw:</strong> Located at the top of the right carousel, above Crop. Tap the Draw button to enter draw mode — the button lights up orange to show drawing is active. While draw mode is on, the Brightness and Contrast sliders at the top are replaced by three drawing buttons: Blank, Color, and Tip. Tap the Draw button again to exit draw mode; the button turns off and the Brightness and Contrast sliders return. You can freely switch in and out of draw mode, and you can still Undo and Save just like any other edit.<br><br>
+
+                            <strong>The three draw buttons (top of screen):</strong><br>
+                            • <strong>⬛ Blank Canvas:</strong> Replaces the current photo with a solid black canvas so you can draw from scratch. Your original photo is not deleted — it is only set aside; if you exit without saving, nothing is lost. If you do NOT tap Blank Canvas, you draw directly on top of your photo instead.<br>
+                            • <strong>🎨 Color:</strong> Opens the color picker for your pencil (with an × to close). The small swatch on the button shows your current pencil color — white by default.<br>
+                            • <strong>✏️ Tip:</strong> Opens a pencil tip size selector with five sizes — Fine, Small, Medium, Large, and Xtra Large. The button shows a small preview dot in your current color plus a number, both of which update to reflect the size and color you have chosen.<br><br>
+
+                            <strong>Drawing on the canvas:</strong><br>
+                            Drag your finger across the image or black canvas to draw a line in the selected color and tip size. Because the R1 screen is small, the drawing is tuned so that a small finger movement produces a larger stroke — this makes drawing feel natural and lets you cover more area with less physical movement. A quick tap leaves a single dot.<br><br>
+
+                            <strong>Fill (paint bucket):</strong><br>
+                            To fill an area, press and hold your finger still on the canvas for about half a second (a hard press). What gets filled depends on where you press:<br>
+                            • On a <strong>blank (or solid-colored) canvas</strong>, a hard press fills the entire canvas with the selected color.<br>
+                            • Inside a <strong>closed shape</strong> (for example, a circle you drew), a hard press fills only the inside of that shape with the selected color, stopping at the outline. For instance, hard-pressing inside a white circle while red is selected turns the inside of the circle red, leaving the outline intact.<br>
+                            The fill spreads only across touching areas of similar color, so it will not “leak” past a solid outline. If you drag your finger instead of holding still, you draw a line rather than filling. A single Undo reverses an entire fill.<br><br>
+
+                            <strong>⚙️ Draw Settings (gear button):</strong><br>
+                            Tap the gear button next to the Edit Image title to open Draw Settings. This modal opens on top of the editor, so when you close it you return exactly where you were — same image, same drawing, nothing lost. Every setting shows its default value in its label, and a <strong>Default</strong> button at the top of the modal resets all draw settings back to default at once. Your settings are remembered between sessions.<br><br>
+
+                            <strong>Fill tool settings:</strong><br>
+                            • <strong>Tolerance (default 13%):</strong> Controls how similar in color a neighboring pixel must be to get filled. A low tolerance fills only colors almost identical to the spot you press; a higher tolerance fills a broader range of similar colors. It is shown as a percentage.<br>
+                            • <strong>Contiguous (default On):</strong> When on, a fill spreads only through pixels that are connected to the spot you press (so it stops at edges — for example, staying inside a shape). When off, the fill replaces every matching color across the entire image at once, even areas that are not touching.<br><br>
+
+                            <strong>Pencil settings:</strong><br>
+                            • <strong>Pressure / Sensitivity (default Medium):</strong> This sets how much your finger movement is amplified into stroke movement, from Light to Heavy. Heavier makes a small finger movement cover more canvas.<br>
+                            • <strong>Tip Feel / Firmness (default Firm):</strong> Adjusts how much effort a stroke takes to reach full strength. A Soft feel responds to a light touch, while a Firm feel requires a firmer, more deliberate drag (kept below the amount that triggers a fill).<br>
+                            • <strong>Stabilization (default Off):</strong> Smooths out jittery hand movements so your lines come out cleaner. Higher settings produce smoother, steadier line art; Off draws exactly what your finger does.<br><br>
+
+                            <strong>Draw mode tips:</strong><br>
+                            • Set your Color and Tip before you start — the preview dot on the Tip button confirms both at a glance.<br>
+                            • Use Blank Canvas for drawings from scratch; skip it to draw directly onto a photo.<br>
+                            • Hold still for a fill; drag for a stroke — the two never happen at the same time.<br>
+                            • Undo works one step at a time for strokes and fills, and Save creates a new image in your gallery, exactly like the other editing tools.<br><br>
+
+                            <strong>🔍 Zoom:</strong> Tap to activate Zoom/Pan mode. Activating Zoom/Pan deactivates the draw mode. Zoom in/out using the top slider. Zoom in/out levels range from 50%(half) to 1000%(10x) allowing detailed edits. Pan the canvas using the touchscreen.<br>
+                            
+                            <strong>✂️ Crop:</strong> Tap to activate crop mode. Two orange corner markers appear on your image. Tap and drag the top-left and bottom-right corners to select your desired crop area. Tap Crop again to apply the crop.<br>
+                            
+                            <strong>🔄 Rotate:</strong> Rotates your image 90 degrees clockwise. Tap multiple times to rotate to your desired orientation (90°, 180°, 270°, or back to 0°).<br>
+                            
+                            <strong>🔍 Sharpen:</strong> Enhances image sharpness and detail. Tap to apply sharpening effect to make edges and details more crisp and defined.<br>
+                            
+                            <strong>✨ Auto Correct:</strong> Automatically adjusts brightness, contrast, and color balance for optimal image quality. Great for quickly improving photos.<br>
+                            
+                            <strong>🌈 Vivid:</strong> Boosts color saturation and slightly increases contrast, making colors richer and more vibrant.<br>
+                            
+                            <strong>🔆 Warm:</strong> Adds warmth by lifting reds and yellows while toning down blues, giving your photo a golden, sun-kissed feel.<br>
+                            
+                            <strong>❄️ Cool:</strong> Cools the image by lifting blues and reducing reds, creating a clean, cold, airy look.<br>
+                            
+                            <strong>⬛ B&W:</strong> Converts your photo to black and white using a professional luminosity-weighted grayscale for natural-looking results.<br>
+                            
+                            <strong>🌫️ Fade:</strong> Compresses contrast toward middle gray for a soft, matte, faded-film aesthetic.<br>
+                            
+                            <strong>Brightness & Contrast Sliders:</strong> Located at the top of the editor, these sliders allow you to manually adjust:<br>
+                            • <strong>Brightness:</strong> Range from -100 (darker) to +100 (brighter)<br>
+                            • <strong>Contrast:</strong> Range from -100 (less contrast) to +100 (more contrast)<br>
+                            Drag the sliders left or right to adjust values in real-time.<br><br>
+                            
+                            <strong>Saving & Undoing:</strong><br>
+                            Located in the top-right corner next to the Edit Image title:<br>
+                            <strong>↶ Undo:</strong> Reverts your last edit. You can undo multiple times to step back through your editing history.<br>
+                            <strong>💾 Save:</strong> Saves all changes to your image. Saving the edited image creates a new image in your gallery.<br>
+                            <strong>×</strong> <strong>Close:</strong> Exits the editor without saving changes (unless you've already tapped Save).<br><br>
+                            
+                            <strong>Editing Tips:</strong><br>
+                            • All edits are applied in the order you make them<br>
+                            • Use Undo if you make a mistake or want to try a different adjustment<br>
+                            • The Auto Correct feature works great as a starting point before manual adjustments<br>
+                            • You can combine multiple edits (crop, rotate, sharpen, color filters, and adjust brightness/contrast) on the same image<br>
+                            • Remember to tap Save when you're happy with your edits!
+                        </p>
+                    </div>
+
+                    <!-- Settings -->
+                    <div id="section-settings" class="tutorial-section">
+                        <h4 class="tutorial-heading">⚙️ Settings</h4>
+                        <p class="tutorial-text">
+                            <strong>Resolution:</strong> VGA (640x480) to HD (3264x2448). If you want images to appear in magic gallery, choose lower settings. Higher settings will slow the camera.<br>
+                            <strong>Aspect Ratio:</strong> Choose 1:1 square or 16:9 letterbox, or if unchecked neither. Default is neither. Choose an aspect ratio to display the full image, preventing accidental cropping. We strongly recommend selecting an aspect ratio.<br>
+                            <strong>Burst:</strong> Number of photos and capture speed<br>
+                            <!-- <strong>White Balance:</strong> Adjust color temperature of image so white objects appear white and colors realistic<br> -->
+                            <strong>Timer:</strong> Countdown time and repeat interval<br>
+                            <strong>Master Prompt:</strong> Append text to every AI transformation to customize. This can be accessed from the main camera screen and the gallery by pressing the MASTER button in the gallery or the 📝 MASTER button in the left side carousel in main camera screen. You may add text fields with different master prompts to combine. Tap the ACTIVE/OFF badge on the right of a prompt to switch that one on or off. Every prompt has a name (Prompt 1, Prompt 2 and so on): hard press the name to rename it, or tap the name once to collapse its text box so only the name and the ACTIVE/OFF badge remain — tap again to reopen. Hard press a text box to hear that prompt read out loud. You can also scroll to highlight a prompt and press the side button to activate or deactivate.  If you delete a master prompt, you may recover within the Restore Deleted Items section in Settings (under the MASTER tab).<br>
+                            <strong>Motion Detection:</strong> Sensitivity, start delay, continuous capture<br>
+                            <strong>Visible Presets:</strong> Select the imported presets you want to see in preset menus. Default all. Can select all, remove individually or remove all (the Ron setting). Each preset has categories indicated at the bottom of the visible preset menu.<br>
+                            <strong>Preset Builder:</strong> Made to follow a sequence. Click return to go to next selection. Select prompt templates and chips to help you create new and exciting presets. Categories must be separated by commas. You can also create multiple option presets with single or multi-selection! This is a very useful tool that includes prompting tips. You can access the Preset Builder from Settings, or directly from the main menu by tapping the <strong>+</strong> button in the menu header.<br>
+                            <strong>No Magic Mode:</strong> Use as a regular camera without AI processing. Photos will only save in the gallery. Photos will not save to rabbit hole or magic gallery. This setting does not affect prompting in gallery. You can send No Magic Mode photos saved in your gallery to the rabbit hole by prompting it with a preset. You may also upload them to gofile.io using the export button in the right carousel of the single image viewer in the gallery.<br>
+                            <strong>Manually Select Options Mode:</strong> Enable/Disable. When enabled, if you choose a preset with options, a modal will appear asking you to pick from one of the options in the preset. Only this option is fed as the final prompt for generating the magical image. This setting does not work with No Magic Mode, Motion Sensor, Burst or Timer. It will work with Randomizer. The manually select options mode may be toggled from the gallery by pressing the OPTIONS button in the gallery<br>
+                            <strong>Import Resolution:</strong> Select import resolution for external images imported through the gallery.<br>
+                            <strong>Reset Database:</strong> Nuclear Option. Where you can revert individual settings, presets, images or entire program to default. All custom work deleted. YOU MUST RESTART THE PROGRAM FOR THE DATABASE TO RESET PROPERLY.<br>
+                            <strong>Restore Deleted Items:</strong> Restore deleted custom or modified presets and deleted images from the gallery.  Will not restore presets that were deleted by resetting the database.<br>
+                            <strong>📥 Import Presets:</strong> When you first start, import a preset from our external library of presets. The presets are locked except for twelve starter presets: Battleship, Caricature, Claymation, Clue, Guess Who, Hide and Seek, Impressionism, LEGO, Rock Paper Scissors Lizard Spock, Slot Machine, Whack-a-Mole and Wordle. Import them to capture photos and begin the fun journey of unlocking your imported artistic library. To unlock more presets, take a photo with any preset you already own or reprompt a photo in the gallery. One snap with a unique imported preset, or a click on the magic button in the gallery, provides a credit to buy more presets-unlocking a new surprise to your collection! Import only the unlocked presets you want using your earned credits by checking them individually or ✓ All (or ✗ None). Once you select the ones you want to import, click the Import button. NOTE: Previously imported presets remain checked. To delete previously imported presets from the Magic Kamera, delete them from the Main Menu. You can import them again if you like. Any new presets added to our external library of presets, will be locked (check regularly for new ones as we are constantly updating this list). Updated Presets you own will appear on the top of the Import Presets list. You need to select (if they are not already selected) the updated preset and click the Import button to update your owned preset. <strong>🔊 Hear Preset Info:</strong> When browsing presets in the Import Presets menu, tap any preset ONCE to show its description.  Hard press the preset while the description is visible to hear its description read aloud. Use the 🔊 mute button in the header to toggle audio on or off.<br>
+                            <strong>📂 Preset File Settings (*Advanced Feature*):</strong> Located directly below Import Presets in the Settings menu. Preset Sources Tab: This section lets you load presets within a json file from any repository (the URL for Github repositories must be in raw format) in addition to, or instead of, the built-in preset library. It also lets you upload preset json files via a qr code (see Adding a Custom Source Code via QR Code below).  Preview Images Tab: You may import images to use as preview images using a qr code (see Adding a Custom Preview Image via QR Code below).  This is useful if you are not linking a json file in a repository.<br>
+                            <em>Adding a Custom Source through a Repository:</em> Open Preset File Settings. Click on the Preset Sources Tab (default). In the Add Custom Source area at the bottom, enter a friendly name for the source and type the raw URL to the preset JSON file hosted on GitHub. To get the raw URL: open the repository in GitHub, navigate to the JSON file, and tap the <strong>Raw</strong> button. (You may also press the Convert Github to Raw button in the program.) Type the full URL into the URL field. Tap <strong>+ Add Source</strong>.<br>
+                            <em>Adding a Custom Source via QR Code:</em>
+                        </p>
+                        <!-- Uploading Json Preset Files -->
+                        <p class="tutorial-text">
+                            You can import custom preset json files from the web directly into your program using QR codes. Here's how:<br><br>
+                            <strong>Step-by-Step Process:</strong><br>
+                            1. Upload your preset json file you want imported to <strong>catbox.moe</strong> (free, no account needed)<br>
+                            2. Copy the <strong>direct link</strong> (must end in .json)<br>
+                            3. Go to <strong>qr-code-generator.com</strong> and paste the direct link<br>
+                            4. Generate and download/display the QR code<br>
+                            5. Go to menu (☰)/settings (⚙️)/📂 Preset File Settings in the Magic Kamera plugin<br>
+                            6. Click on the Preset Sources Tab (default)<br>
+                            7. Scroll down to the Import Source via QR Code section<br>
+                            8. Press the Scan QR Code button<br>
+                            9. Point your R1 camera at the QR code<br>
+                            10. Wait a few...the modal will close and the source information will populate the Add Custom Source text fields above<br>
+                            11. Give your preset json source file a name<br>
+                            12. Click the Add Source button. Easy peasy!<br><br>
+                            <strong>Notes:</strong><br>
+                            • It is always better to use a repository because you do not need to go through this process every time you add a new preset to the json file<br>
+                            • Preview Images need to be imported via a QR Code or else no preview for preset json files uploaded via QR Code<br>
+                        </p>
+                        <p class="tutorial-text">
+                            <em>Adding a Custom Preview Image via QR Code:</em>
+                        </p>
+                        <!-- Uploading Preview Images -->
+                        <p class="tutorial-text">
+                            You can import preview images from the web directly into your preview images gallery using QR codes. Here's how:<br><br>
+                            <strong>Step-by-Step Process:</strong><br>
+                            1. Upload your image (import size 160x160 recommended) you want imported to <strong>catbox.moe</strong> (free, no account needed)<br>
+                            2. Copy the <strong>direct link</strong> (must end in .png, .jpg, .jpeg, .gif, or .webp)<br>
+                            3. Go to <strong>qr-code-generator.com</strong> and paste the direct link<br>
+                            4. Generate and download/display the QR code<br>
+                            5. Go to menu (☰)/settings (⚙️)/📂 Preset File Settings in the Magic Kamera plugin<br>
+                            6. Click on the Preview Images Tab<br>
+                            7. Press the Scan QR Code button<br>
+                            8. Point your R1 camera at the QR code<br>
+                            9. Wait a few...the modal will close and the image will be saved to your Imported Preview Images gallery!<br><br>
+                            <strong>⚠️ IMPORTANT - Verify Your Link:</strong><br>
+                            Before generating the QR code, paste the link into a browser:<br>
+                            ✅ <strong>GOOD:</strong> Shows ONLY the image (no webpage around it) - will work!<br>
+                            ❌ <strong>BAD:</strong> Shows a webpage with the image embedded - won't work!<br><br>
+                        </p>
+                        <p class="tutorial-text">
+                            <em>Repository and Folder Structure:</em> The custom preset JSON file must be a valid JSON array formatted identically to the built-in presets. We recommend using the Magic Kamera front end Preset builder at <strong>https://jorge-e-t.github.io/MKPresetBuilder/</strong>     To include sample preview images for your custom presets, create a folder named <strong>public</strong> inside your GitHub repository at the same level as your JSON file. Name each preview image to match the preset name exactly, replacing spaces and special characters with underscores, and save as PNG. For example, a preset named "My Cool Style" would have a preview image named <strong>My_Cool_Style.png</strong> inside the public folder. The program automatically finds preview images there with no extra configuration needed. For fast preview image loading times resize the image to 160x160<br>
+                            <em>Managing Sources:</em> Each source in the list has an ON/OFF toggle and an EDIT button. The default built-in library shows an ON/OFF toggle only when at least one custom source is active — this lets you load exclusively from your own sources if you prefer. Turning off all custom sources locks the default back on automatically so you are never left with nothing. Use the EDIT button to update a source name or URL without deleting and re-adding it. The ✕ button removes a source entirely.<br>
+                            <em>Managing Preview Images:</em> If you are using a repository, place preview images in a public folder within the same directory as the custom preset json file. However, Magic Kamera lets you personalize any presets with your own preview images. When you hard press a preset in any preset list, it opens a preview image.  Click on the orange + button on the top left hand corner. Select the preview image from this gallery. If you want to revert to default (original image from default Magic Kamera presets, original image from custom preset json file in a repository, or no image from a custom preset json file uploaded via QR Code) click on the top left ↩ button instead of selecting a preview image.<br>
+                            <em>Credits:</em> The credit and unlock system applies only to the built-in preset library. All presets from custom sources are always free to import with no credits required.<br>
+                            <em>Updates:</em> When you return to the Settings menu after making any changes in Preset File Settings, the Import Presets button automatically rechecks all active sources and refreshes its new and updated preset count.<br><br>
+                            <strong>⚙️ Button Settings:</strong> The main camera screen and gallery image viewer screen carousel buttons default to frosted dark glass. In this section, you may select different colors for buttons and text in the main camera screen and in the gallery image viewer screen. You may also select opacity (default solid) and set how many taps to hide/reveal the buttons in each section under their appropriate tab.<br>
+                            <strong>Tutorial:</strong> What you are currently reading. This tutorial includes the audio tour on the top of the quick navigation. Use the top search field to search for key words or topics. Click within the search field to either speak your search (using the rabbit r1's side button) or type your search. Once you finish speaking or typing your search, click on the x next to the filter text box to remove the keyboard. If you double click on the x, it resets the filter text box.
+                        </p>
+                    </div>
+
+                    <!-- Tips & Tricks -->
+                    <div id="section-tips-tricks" class="tutorial-section">
+                        <h4 class="tutorial-heading">💡 Tips & Tricks</h4>
+                        <p class="tutorial-text">
+                            • <strong>Add to Favorites:</strong> In the menu, tap the star (☆) next to presets you love.<br>
+                            • <strong>Sample Image Preview:</strong> When you long press on a preset, you are provided a sample image preview of what the style will look like. Once the preview image is visible, you can scroll presets using preview images by either touch scrolling up/down or using the scroll wheel. Within two areas of the program, pressing the r1 device's side button selects the preview image being viewed: the Main Menu AI preset list and the gallery load preset list. These are the only two areas where the side button selects the preset using the preview image.<br>
+                            • <strong>Filter Presets:</strong> Use the search box to quickly find styles. Because of the size of the r1 screen, if you click on the search bar, a keyboard appears. You can either speak your search (using the rabbit r1's side button) or type your search. Once you finish speaking or typing your search, click on the x next to the filter text box to remove the keyboard. If you double click on the x, it resets the filter text box and categories.<br>
+                            • <strong>Pinch to Zoom:</strong> Zoom in/out on the camera feed. Gallery also supports pinch to zoom in the individual image viewer.<br>
+                            • <strong>Aspect Ratio change:</strong> Get the best results with either 1:1 or 16:9. The default is None, but we strongly recommend setting it to either 1:1 or 16:9 to avoid image cropping.<br>
+                            • <strong>PROMPT Button:</strong> In the gallery image viewer, tap PROMPT to create or edit the preset associated with your image. No preset loaded opens the builder. A loaded preset opens the editor automatically.<br>
+                            • <strong>Multiple Presets:</strong> Apply several styles to one photo sequentially<br>
+                            • <strong>Layer Presets:</strong> Combine several styles to one photo via layers<br>
+                            • <strong>Offline Queue:</strong> Photos queue automatically when offline and sync later
+                        </p>
+                    </div>
+
+                    <!-- Advanced Features -->
+                    <div id="section-advanced-features" class="tutorial-section">
+                        <h4 class="tutorial-heading">🔧 Advanced Features & Miscellaneous</h4>
+                        <p class="tutorial-text">
+                            <strong>Tutorial Searching:</strong> The tutorial has a search engine. Type your search using individual words or sentences. The back and forward arrows cycle through the text to find typed words.<br>
+
+                            <strong>Navigating:</strong> Up and down arrows in the sections with preset lists move up/down per page when clicked once.  Double-clicking (or hard pressing) jumps to the next or previous letter of the alphabet within that section (favorites and non-favorites are navigated separately).  Triple-clicking jumps all the way to the top or bottom of the list. In the select options modal (When options are enabled), single clicking the up/down arrows move to the next option and double clicking jumps to the next options group. In the settings menu, single click the up/down arrows moves to next setting up/down and double click jumps all the way up/down the list.<br>
+
+                            <strong>Hiding/Reveal Buttons:</strong> There are left and right carousels in the main camera screen and the image viewer in the gallery. Single click the screen to hide/reveal the carousels. You may adjust these settings (as well as the opacity of the carousel buttons) within settings (in the Main Camera Screen and Gallery Image Viewer Screen subsections).<br>
+
+                            <strong>Category Searching:</strong> All presets are categorized. You can see these categories at the bottom of the Visible Preset list menu when a particular preset is highlighted. Therefore, if you see a preset that you like, you can do a search for similar presets that share that category (*best to do this in the Visible Preset Menu). You can also click on the desired category on the bottom to filter all presets in that category as well.<br>
+
+                            <strong>Master Prompt:</strong> Append text to every AI transformation to customize. Many presets benefit from this feature. For example, if you activate Master Prompt (this must be done first) and add two lines: The first line- name: Ron G and the second line- it is Easter. Then you select preset HAPPY HOLIDAYS...this will transform the subject of the picture into a picture of the subject wearing an Easter bunny costume (preferably pink) and the resulting picture will be captioned with the name Ron G. Since all presets are categorized you can do a search for "master" or "master prompt" and presets that benefit from master prompting appear (*best to do this in the Visible Preset Menu). Regardless of designation, all images may be affected by the master prompt. You can add several master prompts to your image. Activate the ones you want to use.
+                        </p>
+                    </div>
+
+                    <!-- Troubleshooting -->
+                    <div id="section-troubleshooting" class="tutorial-section">
+                        <h4 class="tutorial-heading">🔍 Troubleshooting</h4>
+                        <p class="tutorial-text">
+                            <strong>Camera not working:</strong> You need to make certain that you import at least one preset or create your own preset in the preset builder for the camera to work.  Otherwise, you will get a Camera access denied error at the footer of the main camera screen. 
+                        </p>
+                        <p class="tutorial-text">
+                            <strong>Cannot delete a preset:</strong> This usually happens if you only have imported one preset. Since the program's camera function normally will not work unless you have imported at least one preset, if you only have one preset, you cannot delete that preset. The only solution would be to reset the database. 
+                        </p>
+                         <p class="tutorial-text">
+                            <strong>Program not resetting database:</strong> After you reset any portion of the database, you should restart the program for the settings to be reset. Otherwise, you may get incorrect settings or visual inconsistencies. 
+                        </p>
+                         <p class="tutorial-text">
+                            <strong>Image import failed:</strong> When importing images using the QR code, you may get an import failed error importing said image. This may be for several reasons. Sometimes the qr code link expired, the image is unsuitable, or the download services are unavailable. However, try refreshing the qr code link or resizing the image to different vertical/horizontal dimensions and try again. Remember: Before generating the QR code, paste the link into a browser. If the browser shows ONLY the image (no webpage around it) - it will work! If it either shows no image or a webpage with the image embedded - it won't work!
+                        </p>
+                        <p class="tutorial-text">
+                            <strong>AI transformation not working:</strong> If you took a picture and the rabbit did not respond indicating picture is being transformed/prepared, first check your settings to see if NO MAGIC mode is enabled. Disable if you want the Magic to happen. If this is not the solution, check your network connections. <br>
+All of the presets are optimized to avoid "camera ran dry" or "content filter" issues.  However, if you get a camera ran dry or content filter message-sometimes it helps re-prompting it over and over until you break through the content filter barrier. You may also edit the prompt (avoid using offensive language, and trademark/copyrighted words) to make it content filter friendly. 
+                        </p>
+                        
+                    </div>
+
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guided Tour Overlay -->
+        <div id="guided-tour-overlay" style="display:none;position:fixed;inset:0;z-index:99999;pointer-events:none;">
+            <div id="tour-backdrop" style="position:absolute;inset:0;background:rgba(0,0,0,0.85);pointer-events:none;"></div>
+            <div id="tour-card" style="position:absolute;background:#111;border:2px solid #FE5F00;border-radius:12px;padding:14px;width:94vw;height:96vh;box-sizing:border-box;display:flex;flex-direction:column;z-index:2;box-shadow:0 8px 32px rgba(0,0,0,0.7);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:auto;">
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;overflow:hidden;flex-shrink:0;">
+                    <span id="tour-step-badge" style="font-size:10px;font-weight:700;color:#FE5F00;background:rgba(254,95,0,0.15);padding:1px 6px;border-radius:20px;border:1px solid #FE5F00;white-space:nowrap;flex-shrink:0;"></span>
+                    <span id="tour-section-label" style="font-size:10px;color:#888;text-transform:uppercase;letter-spacing:0.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;"></span>
+                </div>
+                <h3 id="tour-card-title" style="font-size:14px;font-weight:700;color:#FE5F00;margin:0 0 6px 0;line-height:1.3;flex-shrink:0;"></h3>
+                <p id="tour-card-body" style="font-size:13px;color:#ddd;line-height:1.6;margin:0 0 8px 0;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;"></p>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0;padding-top:8px;border-top:1px solid #222;">
+                    <button id="tour-btn-skip" style="font-size:9px;color:#888;background:none;border:1px solid #333;border-radius:4px;padding:2px 6px;cursor:pointer;pointer-events:auto;line-height:1.4;height:22px;">Skip</button>
+                    <div style="display:flex;gap:4px;align-items:center;">
+                        <button id="tour-btn-sound" title="Read aloud" style="padding:2px 6px;border-radius:4px;font-size:11px;cursor:pointer;background:#222;color:#fff;border:1px solid #444;pointer-events:auto;line-height:1.4;height:22px;">🔊</button>
+                        <button id="tour-btn-back" style="padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;cursor:pointer;background:#222;color:#fff;border:1px solid #444;pointer-events:auto;line-height:1.4;height:22px;">‹ Back</button>
+                        <button id="tour-btn-next" style="padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700;cursor:pointer;background:#FE5F00;color:#000;border:none;pointer-events:auto;line-height:1.4;height:22px;">Next ›</button>
+                    </div>
+                </div>
+                <div style="height:2px;background:#222;border-radius:2px;margin-top:6px;overflow:hidden;flex-shrink:0;">
+                    <div id="tour-progress-fill" style="height:100%;background:#FE5F00;border-radius:2px;transition:width 0.35s ease;width:0%;"></div>
+                </div>
+            </div>
+        </div>
+        <!-- Style Editor Modal -->
+        <div id="style-editor" class="style-editor" style="display: none;">
+            <div class="style-editor-content">
+                <div class="style-editor-header">
+                    <h3 id="editor-title">Edit Style</h3>
+                    <div class="style-editor-header-buttons">
+                        <button id="save-style" class="save-button-header">Save</button>
+                        <button id="revert-style" class="delete-button-header" style="display: none; padding: 0 2vw; background-color: #ff9800;">Revert</button>
+                        <button id="delete-style" class="delete-button-header" style="display: none;">Delete</button>
+                        <button id="close-editor" class="close-button">×</button>
+                    </div>
+                </div>
+                <div class="style-editor-body" tabindex="0">
+                    <input type="text" id="style-name" class="style-input" placeholder="Style name">
+                    <input type="text" id="style-category" class="style-input" placeholder="Categories (comma-separated)">
+                    <textarea id="style-message" class="style-textarea" placeholder="AI prompt for this style"></textarea>
+
+                    <!-- Randomize Options Toggle -->
+                    <label class="style-option-label">
+                        <input type="checkbox" id="style-randomize" class="style-option-checkbox">
+                        Enable Random Options
+                    </label>
+
+                    <!-- Selection Type -->
+                    <div id="style-selection-type-container" style="display: none;">
+                        <div class="style-option-label">Selection Type</div>
+                        <select id="style-selection-type" class="style-input" style="height: 8vw; min-height: 32px;">
+                            <option value="single">Single Selection</option>
+                            <option value="multi">Multi-Selection (groups)</option>
+                        </select>
+                    </div>
+
+                    <!-- Single Selection Options -->
+                    <div id="style-single-options-container" style="display: none;">
+                        <div class="style-option-label">Options List</div>
+                        <div id="style-single-options-list"></div>
+                        <button type="button" id="style-add-single-option" class="style-option-add-btn">+ Add Option</button>
+                    </div>
+
+                    <!-- Multi-Selection Option Groups -->
+                    <div id="style-multi-options-container" style="display: none;">
+                        <div class="style-option-label">Option Groups</div>
+                        <div id="style-multi-options-groups"></div>
+                        <button type="button" id="style-add-option-group" class="style-option-add-btn">+ Add Group</button>
+                    </div>
+
+                    <!-- Additional Instructions -->
+                    <div class="style-option-label">Additional Instructions</div>
+                    <textarea id="style-additional" class="style-textarea" style="min-height: 20vw; flex: none;" placeholder="CRITICAL RULES:&#10;• Rule 1&#10;• Rule 2"></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Gallery Modal -->
+        <div id="gallery-modal" class="gallery-modal" style="display: none;">
+            <div class="gallery-content">
+                <div class="gallery-header">
+                    <h3>GALLERY (<span id="gallery-count">0</span>)</h3>
+                    <button id="gallery-import-button" class="batch-toggle-button">Import</button>
+                    <button id="batch-mode-toggle" class="batch-toggle-button">Select</button>
+                    <button id="close-gallery" class="close-button">×</button>
+            </div>
+                
+                <!-- Batch Selection Controls -->
+                <div id="batch-controls" class="batch-controls" style="display: none;">
+                    <button id="batch-new-folder" class="batch-control-button" title="New Folder">📁+</button>
+                    <button id="batch-select-all" class="batch-control-button">Select All</button>
+                    <button id="batch-deselect-all" class="batch-control-button">Deselect All</button>
+                    <button id="batch-cancel" class="batch-control-button">Cancel</button>
+                </div>
+
+                <!-- Move to Folder Modal -->
+                <div id="move-to-folder-modal" class="move-to-folder-modal" style="display:none;">
+                    <div class="move-to-folder-content">
+                        <div class="move-to-folder-header">
+                            <h4>Move to...</h4>
+                            <button id="close-move-to-folder" class="close-button">×</button>
+                        </div>
+                        <div id="move-to-folder-list" class="move-to-folder-list"></div>
+                    </div>
+                </div>
+                 
+                <div class="gallery-scroll-container">
+                    <div class="gallery-controls">
+                        <div class="date-filter-buttons">
+                            <button id="gallery-start-date-btn" class="date-filter-button">
+                                <span class="date-button-text">Start</span>
+                            </button>
+                            <button id="gallery-end-date-btn" class="date-filter-button">
+                                <span class="date-button-text">End</span>
+                            </button>
+                            <button id="gallery-sort-btn" class="gallery-sort-button">
+                                <span id="gallery-sort-label">🔀 SORT</span>
+                                <span class="gallery-sort-chevron">▾</span>
+                            </button>
+                        </div>
+                        <select id="gallery-sort-order" style="display:none;" aria-hidden="true">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                        </select>
+                    </div>
+                    <div id="gallery-grid" class="gallery-grid">
+                        <!-- Gallery images will be dynamically added here -->
+                    </div>
+                    <div id="gallery-pagination" class="gallery-pagination" style="display: none;">
+                        <button id="prev-page" class="pagination-button">‹ Prev</button>
+                        <span id="page-info" class="page-info">Page 1 of 1</span>
+                        <button id="next-page" class="pagination-button">Next ›</button>
+                    </div>
+                </div>
+            <div id="batch-action-bar" class="batch-action-bar" style="display: none;">
+                    <span id="batch-selected-count" class="batch-selected-count">0 selected</span>
+                    <div class="batch-actions-group">
+                        <button id="batch-apply-preset" class="batch-action-button" disabled>Preset</button>
+                        <button id="batch-combine" class="batch-action-button combine" disabled title="Select 2 to 6 images to combine">Combine</button>
+                        <button id="batch-export" class="batch-action-button export" disabled>Export</button>
+                        <button id="batch-delete" class="batch-action-button delete" disabled>Delete</button>
+                    </div>
+                </div>
+            </div>
+            <div id="gallery-status-message" class="gallery-status-message" style="display: none;"></div>
+            <input type="date" id="gallery-start-date" class="hidden-date-input">
+            <input type="date" id="gallery-end-date" class="hidden-date-input">
+        </div>
+        
+        <!-- Image Viewer Modal -->
+        <div id="image-viewer" class="image-viewer" style="display: none;">
+    <div class="image-viewer-content">
+        <!-- Top corners: Delete (left) and Close (right) -->
+        <button id="delete-viewer-image" class="viewer-delete-button">🗑️</button>
+        <button id="close-viewer" class="viewer-close-button">×</button>
+        <!-- Combined image indicator — shows above preset header when in combine mode -->
+        <div id="viewer-combined-indicator" class="viewer-combined-indicator">🖼️🖼️ COMBINED IMAGE</div>
+        <!-- Preset name header between delete and close — tappable -->
+        <div id="viewer-preset-header" class="viewer-preset-header">NO PRESET LOADED</div>
+        <!-- Left carousel: MASTER and OPTIONS — default visible, single click to hide -->
+        <div id="viewer-left-carousel" class="viewer-left-carousel">
+            <div class="viewer-left-carousel-track">
+                <button id="mp-viewer-button" class="viewer-left-carousel-btn">📝<br><span style="font-size:2.5vw;line-height:1;color:#fff;margin-top:1.5vw;display:block;">MASTER</span></button>
+<button id="options-viewer-button" class="viewer-left-carousel-btn">🎛️<br><span style="font-size:2.5vw;line-height:1;color:#fff;margin-top:1.5vw;display:block;">OPTIONS</span></button>
+            </div>
+        </div>
+        <!-- Right-side carousel: Edit and Export -->
+        <div id="viewer-carousel" class="viewer-carousel">
+            <div class="viewer-carousel-track">
+                <button id="edit-viewer-image" class="viewer-carousel-button">✏️<br><span class="viewer-carousel-label">EDIT</span></button>
+                <button id="upload-viewer-image" class="viewer-carousel-button">📤<br><span class="viewer-carousel-label">EXPORT</span></button>
+                <button id="layer-preset-viewer-button" class="viewer-carousel-button">📑<br><span class="viewer-carousel-label">LAYER</span></button>
+                <button id="game-viewer-button" class="viewer-carousel-button">🎲<br><span class="viewer-carousel-label">GAME</span></button>
+            </div>
+        </div>
+        <!-- Image fills remaining space -->
+        <div class="image-viewer-container">
+            <img id="viewer-image" class="viewer-image" alt="Viewing image">
+        </div>
+        <!-- Hidden textarea kept for compatibility with existing JS logic -->
+        <textarea id="viewer-prompt" class="viewer-prompt-hidden" readonly></textarea>
+        <!-- Bottom row: PROMPT | LOAD | MULTI | ✨ MAGIC -->
+        <div id="viewer-bottom-bar" class="viewer-bottom-bar">
+            <button id="viewer-editor-button" class="viewer-bottom-btn">PROMPT</button>
+            <button id="load-preset-button" class="viewer-bottom-btn">LOAD</button>
+            <button id="multi-preset-button" class="viewer-bottom-btn">MULTI</button>
+            <button id="magic-button" class="viewer-bottom-btn">✨ MAGIC</button>
+        </div>
+            </div>
+        </div>
+        
+        <!-- Game Modal -->
+        <div id="game-modal" class="game-modal" style="display: none;">
+            <div class="game-modal-content">
+                <div class="game-modal-header">
+                    <span id="game-modal-title">🎲 Pick a Game</span>
+                    <button id="game-modal-close" class="game-modal-close">×</button>
+                </div>
+                <div id="game-modal-body" class="game-modal-body">
+                    <!-- Step 1: game picker (list of game presets) -->
+                    <div id="game-picker" class="game-picker"></div>
+                    <!-- Step 1b: add / remove a custom game -->
+                    <div id="game-manage" class="game-picker" style="display:none;"></div>
+                    <!-- Step 2: option groups for the chosen game -->
+                    <div id="game-options" class="game-options" style="display:none;"></div>
+                </div>
+                <div id="game-picker-footer" class="game-modal-footer" style="display:none;">
+                    <button id="game-add-btn" class="game-footer-btn">Add</button>
+                    <button id="game-remove-btn" class="game-footer-btn">Remove</button>
+                </div>
+                <div id="game-manage-footer" class="game-modal-footer" style="display:none;">
+                    <button id="game-manage-cancel" class="game-footer-btn">Cancel</button>
+                    <button id="game-manage-apply" class="game-footer-btn game-submit" disabled>Apply</button>
+                </div>
+                <div id="game-modal-footer" class="game-modal-footer" style="display:none;">
+                    <button id="game-back-btn" class="game-footer-btn">Back</button>
+                    <button id="game-submit-btn" class="game-footer-btn game-submit">Play</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Editor Modal -->
+        <div id="image-editor-modal" class="image-editor-modal" style="display: none;">
+            <div class="image-editor-content">
+                <div class="image-editor-header">
+                    <h3>Edit Image</h3>
+                    <div class="editor-header-buttons">
+                        <button id="draw-settings-button" class="close-button" title="Draw settings">⚙</button>
+                        <button id="undo-edit-button" class="editor-header-undo-button">↶ Undo</button>
+                        <button id="save-edit-button" class="editor-header-save-button">💾 Save</button>
+                        <button id="close-image-editor" class="close-button">×</button>
+                    </div>
+                </div>
+                
+                <!-- Brightness and Contrast Sliders (on top of image) -->
+                <div class="editor-top-controls" id="editor-adjust-controls">
+                    <div class="editor-slider-group">
+                        <label>Brightness</label>
+                        <input type="range" id="brightness-slider" min="-100" max="100" value="0" step="1">
+                        <span id="brightness-value">0</span>
+                    </div>
+                    <div class="editor-slider-group">
+                        <label>Contrast</label>
+                        <input type="range" id="contrast-slider" min="-100" max="100" value="0" step="1">
+                        <span id="contrast-value">0</span>
+                    </div>
+                </div>
+
+                <!-- Draw controls (replace brightness/contrast while Draw is active) -->
+                <div class="editor-top-controls" id="editor-draw-controls" style="display: none;">
+                    <button type="button" id="draw-blank-canvas-btn" class="editor-draw-ctrl-btn"><span class="draw-ctrl-icon">⬛</span><span class="editor-draw-ctrl-label">Blank</span></button>
+                    <input type="hidden" id="draw-color-picker" value="#ffffff">
+                    <button type="button" id="draw-color-btn" class="editor-draw-ctrl-btn hsv-swatch-btn" data-for="draw-color-picker"><span class="draw-ctrl-swatch" id="draw-color-swatch" style="background:#ffffff;"></span><span class="editor-draw-ctrl-label">Color</span></button>
+                    <button type="button" id="draw-tip-btn" class="editor-draw-ctrl-btn"><span class="draw-tip-preview" id="draw-tip-preview" style="background:#ffffff;"></span><span class="editor-draw-ctrl-label">Tip</span><span class="draw-tip-size-readout" id="draw-tip-size-readout">6</span></button>
+                </div>
+
+                <!-- Zoom controls (replace whichever row is showing while Zoom is active) -->
+                <div class="editor-top-controls" id="editor-zoom-controls" style="display: none;">
+                    <div class="editor-slider-group">
+                        <label>Zoom — drag image to pan</label>
+                        <input type="range" id="editor-zoom-slider" min="50" max="1000" value="100" step="5">
+                        <span id="editor-zoom-value">100%</span>
+                    </div>
+                </div>
+
+                <!-- Draw Settings modal -->
+                <div id="draw-settings-modal" class="draw-settings-modal" style="display: none;">
+                    <div class="draw-settings-panel">
+                        <div class="draw-settings-header">
+                            <h3>Draw Settings</h3>
+                            <button id="draw-settings-default" class="draw-settings-default-btn" title="Reset all draw settings to default">Default</button>
+                            <button id="draw-settings-close" class="close-button" title="Close">×</button>
+                        </div>
+                        <div class="draw-settings-body">
+
+                            <div class="draw-settings-group-title">Fill Tool</div>
+
+                            <div class="draw-settings-row">
+                                <label for="draw-set-tolerance">Tolerance (default 13%) <span class="draw-settings-hint">how similar colors must be to fill</span></label>
+                                <div class="draw-settings-control">
+                                    <input type="range" id="draw-set-tolerance" min="0" max="100" step="1" value="13">
+                                    <span id="draw-set-tolerance-val" class="draw-settings-val">13%</span>
+                                </div>
+                            </div>
+
+                            <div class="draw-settings-row">
+                                <label for="draw-set-contiguous">Contiguous (default On) <span class="draw-settings-hint">fill only touching pixels</span></label>
+                                <div class="draw-settings-control">
+                                    <input type="checkbox" id="draw-set-contiguous" checked>
+                                </div>
+                            </div>
+
+                            <div class="draw-settings-group-title">Pencil</div>
+
+                            <div class="draw-settings-row">
+                                <label for="draw-set-pressure">Pressure / Sensitivity (default Medium) <span class="draw-settings-hint">light to heavy</span></label>
+                                <div class="draw-settings-control">
+                                    <input type="range" id="draw-set-pressure" min="1" max="5" step="1" value="3">
+                                    <span id="draw-set-pressure-val" class="draw-settings-val">Medium</span>
+                                </div>
+                            </div>
+
+                            <div class="draw-settings-row">
+                                <label for="draw-set-firmness">Tip Feel (Firmness) (default Firm) <span class="draw-settings-hint">soft to firm</span></label>
+                                <div class="draw-settings-control">
+                                    <input type="range" id="draw-set-firmness" min="1" max="5" step="1" value="5">
+                                    <span id="draw-set-firmness-val" class="draw-settings-val">Firm</span>
+                                </div>
+                            </div>
+
+                            <div class="draw-settings-row">
+                                <label for="draw-set-stabilization">Stabilization (default Off) <span class="draw-settings-hint">smooths jittery lines</span></label>
+                                <div class="draw-settings-control">
+                                    <input type="range" id="draw-set-stabilization" min="0" max="5" step="1" value="0">
+                                    <span id="draw-set-stabilization-val" class="draw-settings-val">Off</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pencil tip size selector (opens from Tip button) -->
+                <div id="draw-tip-menu" class="draw-tip-menu" style="display: none;">
+                    <button type="button" class="draw-tip-option" data-size="3"><span class="draw-tip-dot" style="width:3px;height:3px;"></span>Fine</button>
+                    <button type="button" class="draw-tip-option" data-size="6"><span class="draw-tip-dot" style="width:6px;height:6px;"></span>Small</button>
+                    <button type="button" class="draw-tip-option" data-size="12"><span class="draw-tip-dot" style="width:12px;height:12px;"></span>Medium</button>
+                    <button type="button" class="draw-tip-option" data-size="22"><span class="draw-tip-dot" style="width:22px;height:22px;"></span>Large</button>
+                    <button type="button" class="draw-tip-option" data-size="36"><span class="draw-tip-dot" style="width:36px;height:36px;"></span>Xtra Large</button>
+                </div>
+                
+                <!-- Main Editor Area: Image Left, Buttons Right -->
+                <div class="editor-main-area">
+                    <!-- Image Canvas Area -->
+                    <div class="editor-image-container">
+                        <canvas id="editor-canvas" class="editor-canvas"></canvas>
+                        <div id="crop-overlay" class="crop-overlay" style="display: none;">
+                            <div class="crop-corner crop-top-left"></div>
+                            <div class="crop-corner crop-bottom-right"></div>
+                            <div class="crop-hint">Tap corners</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Edit Buttons Carousel (right side) — always visible, touch-scrollable -->
+                    <div class="editor-btn-carousel">
+                        <div class="editor-btn-carousel-track">
+                            <button id="draw-button" class="editor-carousel-btn">✏️<br><span class="editor-carousel-label">Draw</span></button>
+                            <button id="zoom-button" class="editor-carousel-btn">🔍<br><span class="editor-carousel-label">Zoom</span></button>
+                            <button id="crop-button" class="editor-carousel-btn">✂️<br><span class="editor-carousel-label">Crop</span></button>
+                            <button id="rotate-button" class="editor-carousel-btn">🔄<br><span class="editor-carousel-label">Rotate</span></button>
+                            <button id="sharpen-button" class="editor-carousel-btn">🔍<br><span class="editor-carousel-label">Sharpen</span></button>
+                            <button id="autocorrect-button" class="editor-carousel-btn">✨<br><span class="editor-carousel-label">Auto</span></button>
+                            <button id="filter-vivid-button" class="editor-carousel-btn">🌈<br><span class="editor-carousel-label">Vivid</span></button>
+                            <button id="filter-warm-button" class="editor-carousel-btn">🔆<br><span class="editor-carousel-label">Warm</span></button>
+                            <button id="filter-cool-button" class="editor-carousel-btn">❄️<br><span class="editor-carousel-label">Cool</span></button>
+                            <button id="filter-bw-button" class="editor-carousel-btn">⬛<br><span class="editor-carousel-label">B&W</span></button>
+                            <button id="filter-fade-button" class="editor-carousel-btn">🌫️<br><span class="editor-carousel-label">Fade</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Preset Selector Modal -->
+        <div id="preset-selector" class="preset-selector" style="display: none;">
+            <div class="preset-selector-content">
+                <div class="preset-selector-header">
+    <h3>Select Preset (<span id="preset-count">0</span>)</h3>
+    <div class="menu-nav-buttons">
+        <button id="preset-selector-jump-up" class="menu-jump-button-small" title="Scroll up">↑</button>
+        <button id="preset-selector-jump-down" class="menu-jump-button-small" title="Scroll down">↓</button>
+        <button id="close-preset-selector" class="close-button">×</button>
+    </div>
+</div>
+                <div class="filter-row" style="padding-right: calc(8vw + 2vw);">
+                    <input type="text" id="preset-filter" class="style-filter" placeholder="Filter presets-2x clears text, 3x clears picks">
+                    <button class="filter-blur-btn" id="preset-filter-blur-btn" title="Dismiss keyboard">×</button>
+                </div>
+                <div id="preset-list" class="preset-list">
+                    <!-- Presets will be dynamically added here -->
+                </div>
+                <div id="preset-selector-category-hint" class="preset-selector-category-footer" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Button Settings Submenu (Main Camera + Gallery tabs) -->
+<div id="button-settings-submenu" class="submenu" style="display: none;">
+    <div class="submenu-content">
+        <div class="submenu-header">
+            <h3>BUTTON SETTINGS</h3>
+            <button id="button-settings-back" class="close-button">×</button>
+        </div>
+        <div class="btn-settings-tab-bar" style="margin-bottom: 2px;">
+            <button id="btn-tab-cam" class="btn-settings-tab active">Main Camera</button>
+            <button id="btn-tab-gallery" class="btn-settings-tab">Gallery</button>
+        </div>
+
+        <div id="btn-panel-cam" class="btn-settings-panel submenu-list active">
+            <div class="burst-setting-item">
+                <label>Button Color</label>
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 4px;">
+                    <input type="hidden" id="cam-btn-color-picker" value="#000000"><button type="button" class="hsv-swatch-btn" data-for="cam-btn-color-picker" style="background:#000000;"></button>
+                    <button id="cam-btn-color-default" class="batch-control-button">Default</button>
+                </div>
+            </div>
+
+            <div class="burst-setting-item" style="padding-top: 16px;">
+                <label>Button Opacity: <span id="cam-btn-opacity-value">100%</span></label>
+                <input type="range" id="cam-btn-opacity-slider" min="0" max="100" value="100" step="1" style="margin-top: 4px;">
+                <p class="setting-hint">0% = fully transparent, 100% = fully solid</p>
+            </div>
+
+            <div class="burst-setting-item" style="padding-top: 16px;">
+                <label>Text Color</label>
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 4px;">
+                    <input type="hidden" id="cam-btn-font-color-picker" value="#ffffff"><button type="button" class="hsv-swatch-btn" data-for="cam-btn-font-color-picker" style="background:#ffffff;"></button>
+                    <button id="cam-btn-font-color-default" class="batch-control-button">Default</button>
+                </div>
+            </div>
+
+            <div class="burst-setting-item" style="padding-top: 16px;">
+                <label>Border Color</label>
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 4px;">
+                    <input type="hidden" id="cam-btn-border-color-picker" value="#FE5F00"><button type="button" class="hsv-swatch-btn" data-for="cam-btn-border-color-picker" style="background:#FE5F00;"></button>
+                    <button id="cam-btn-border-color-default" class="batch-control-button">Default</button>
+                </div>
+            </div>
+
+            <div class="burst-setting-item" style="padding-top: 16px;">
+                <label>Border Opacity: <span id="cam-btn-border-opacity-value">100%</span></label>
+                <input type="range" id="cam-btn-border-opacity-slider" min="0" max="100" value="100" step="1" style="margin-top: 4px;">
+                <p class="setting-hint">0% = fully transparent, 100% = fully solid</p>
+            </div>
+
+            <div class="burst-setting-item" style="padding-top: 16px;">
+                <label>Taps to Hide / Reveal Buttons</label>
+                <p class="setting-hint">Does not affect the camera switch button (top right).</p>
+                <div style="display: flex; gap: 10px; margin-top: 4px;">
+                    <button id="cam-tap-single" class="batch-control-button" style="flex: 1;">Single Tap</button>
+                    <button id="cam-tap-double" class="batch-control-button" style="flex: 1;">Double Tap</button>
+                </div>
+                <p class="setting-hint" id="cam-tap-current-hint">Current: Single Tap</p>
+            </div>
+
+            <div class="burst-setting-item" style="margin-top: 20px; border-top: 1px solid #333; padding-top: 15px;">
+                <button id="cam-screen-reset-all" class="batch-control-button" style="width: 100%;">Reset All to Default</button>
+            </div>
+        </div>
+
+        <div id="btn-panel-gallery" class="btn-settings-panel submenu-list">
+            <div class="burst-setting-item">
+                <label>Button Color</label>
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 4px;">
+                    <input type="hidden" id="viewer-btn-color-picker" value="#000000"><button type="button" class="hsv-swatch-btn" data-for="viewer-btn-color-picker" style="background:#000000;"></button>
+                    <button id="viewer-btn-color-default" class="batch-control-button">Default</button>
+                </div>
+            </div>
+
+            <div class="burst-setting-item" style="padding-top: 16px;">
+                <label>Button Opacity: <span id="viewer-btn-opacity-value">100%</span></label>
+                <input type="range" id="viewer-btn-opacity-slider" min="0" max="100" value="100" step="1" style="margin-top: 4px;">
+                <p class="setting-hint">0% = fully transparent, 100% = fully solid</p>
+            </div>
+
+            <div class="burst-setting-item" style="padding-top: 16px;">
+                <label>Text Color</label>
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 4px;">
+                    <input type="hidden" id="viewer-btn-font-color-picker" value="#ffffff"><button type="button" class="hsv-swatch-btn" data-for="viewer-btn-font-color-picker" style="background:#ffffff;"></button>
+                    <button id="viewer-btn-font-color-default" class="batch-control-button">Default</button>
+                </div>
+            </div>
+
+            <div class="burst-setting-item" style="padding-top: 16px;">
+                <label>Border Color</label>
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 4px;">
+                    <input type="hidden" id="viewer-btn-border-color-picker" value="#FE5F00"><button type="button" class="hsv-swatch-btn" data-for="viewer-btn-border-color-picker" style="background:#FE5F00;"></button>
+                    <button id="viewer-btn-border-color-default" class="batch-control-button">Default</button>
+                </div>
+            </div>
+
+            <div class="burst-setting-item" style="padding-top: 16px;">
+                <label>Border Opacity: <span id="viewer-btn-border-opacity-value">100%</span></label>
+                <input type="range" id="viewer-btn-border-opacity-slider" min="0" max="100" value="100" step="1" style="margin-top: 4px;">
+                <p class="setting-hint">0% = fully transparent, 100% = fully solid</p>
+            </div>
+
+            <div class="burst-setting-item" style="padding-top: 16px;">
+                <label>Taps to Hide / Reveal Buttons</label>
+                <p class="setting-hint">Does not affect the trash (🗑️) and close (×) buttons.</p>
+                <div style="display: flex; gap: 10px; margin-top: 4px;">
+                    <button id="viewer-tap-single" class="batch-control-button" style="flex: 1;">Single Tap</button>
+                    <button id="viewer-tap-double" class="batch-control-button" style="flex: 1;">Double Tap</button>
+                </div>
+                <p class="setting-hint" id="viewer-tap-current-hint">Current: Single Tap</p>
+            </div>
+
+            <div class="burst-setting-item" style="margin-top: 20px; border-top: 1px solid #333; padding-top: 15px;">
+                <button id="viewer-screen-reset-all" class="batch-control-button" style="width: 100%;">Reset All to Default</button>
+            </div>
+        </div>
+    </div>
+</div>
+        
+        <!-- Queue Manager Modal -->
+        <div id="queue-manager" class="queue-manager" style="display: none;">
+            <div class="queue-manager-content">
+                <div class="queue-manager-header">
+                    <h3>Queued Photos</h3>
+                    <button id="close-queue-manager" class="close-button">×</button>
+                </div>
+                <div id="queue-list" class="queue-list">
+                    <!-- Queued items will be dynamically added here -->
+                </div>
+                <div class="queue-actions">
+                    <button id="sync-all" class="sync-button">Sync All</button>
+                    <button id="clear-queue" class="delete-button">Clear Queue</button>
+                </div>
+           </div>
+        </div>
+
+        <!-- QR Scanner Modal -->
+        <div id="qr-scanner-modal" class="qr-scanner-modal" style="display: none;">
+            <div class="qr-scanner-content">
+                <div class="qr-scanner-header">
+                    <h4>Scan QR Code to Import</h4>
+                    <button id="close-qr-scanner" class="close-button">×</button>
+                </div>
+                <div class="qr-scanner-video-container">
+                    <video id="qr-scanner-video" autoplay playsinline></video>
+                    <canvas id="qr-scanner-canvas" style="display: none;"></canvas>
+                </div>
+                <div id="qr-scanner-status" class="qr-scanner-status">Ready to scan</div>
+                <button id="qr-scan-button" class="qr-scan-button">Scan QR Code</button>
+            </div>
+        </div>
+
+        <!-- QR Code Modal -->
+        <div id="qr-modal" class="qr-modal" style="display: none;">
+            <div class="qr-modal-content">
+                <div class="qr-modal-header">
+                    <h4>Scan to View Image</h4>
+                    <button id="close-qr-modal" class="close-button">×</button>
+                </div>
+                <div id="qr-code-container" class="qr-code-container"></div>
+                <p id="qr-url-text" class="qr-url-text"></p>
+                <p class="qr-expiry-text">Link expires in 24 hours</p>
+            </div>
+        </div>
+        <!-- Custom Gallery Sort Modal -->
+        <div id="gallery-sort-modal" class="gallery-custom-modal" style="display:none;">
+            <div class="gallery-custom-modal-overlay"></div>
+            <div class="gallery-custom-modal-content">
+                                <div class="gallery-custom-modal-header">
+                    <h3>SORT ORDER</h3>
+                    <button id="gallery-sort-close" class="close-button">×</button>
+                </div>
+                <div class="btn-settings-tab-bar sort-modal-tab-bar">
+                    <button id="sort-tab-folders" class="btn-settings-tab sort-settings-tab active">📁 FOLDERS</button>
+                    <button id="sort-tab-images" class="btn-settings-tab sort-settings-tab">🖼️ IMAGES</button>
+                </div>
+                <div class="gallery-custom-modal-list" id="gallery-sort-modal-list">
+                    <div id="sort-panel-folders" class="sort-settings-panel active">
+                        <button class="gallery-custom-modal-option folder-sort-option" id="folder-sort-option-oldest" data-value="oldest">
+                            <span>🕰️ Oldest First</span>
+                            <span class="gallery-custom-modal-check">✓</span>
+                        </button>
+                        <button class="gallery-custom-modal-option folder-sort-option" id="folder-sort-option-newest" data-value="newest">
+                            <span>📅 Newest First</span>
+                            <span class="gallery-custom-modal-check">✓</span>
+                        </button>
+                        <button class="gallery-custom-modal-option folder-sort-option" id="folder-sort-option-az" data-value="az">
+                            <span>🔤 A → Z</span>
+                            <span class="gallery-custom-modal-check">✓</span>
+                        </button>
+                        <button class="gallery-custom-modal-option folder-sort-option" id="folder-sort-option-za" data-value="za">
+                            <span>🔡 Z → A</span>
+                            <span class="gallery-custom-modal-check">✓</span>
+                        </button>
+                    </div>
+                    <div id="sort-panel-images" class="sort-settings-panel">
+                        <button class="gallery-custom-modal-option image-sort-option" id="sort-option-newest" data-value="newest">
+                            <span>📅 Newest First</span>
+                            <span class="gallery-custom-modal-check" id="sort-check-newest">✓</span>
+                        </button>
+                        <button class="gallery-custom-modal-option image-sort-option" id="sort-option-oldest" data-value="oldest">
+                            <span>🕰️ Oldest First</span>
+                            <span class="gallery-custom-modal-check" id="sort-check-oldest">✓</span>
+                        </button>
+                    </div>
+                     </div>
+            </div>
+        </div>
+
+        <!-- Custom Gallery Date Picker Modal -->
+        <div id="gallery-date-modal" class="gallery-custom-modal" style="display:none;">
+            <div class="gallery-custom-modal-overlay"></div>
+            <div class="gallery-custom-modal-content">
+                <div class="gallery-custom-modal-header">
+                    <h3 id="gallery-date-modal-title">SELECT DATE</h3>
+                    <p style="font-size:3vw;color:#aaa;margin:0 0 1vw 0;text-align:center;">Tap a Month, Day, and Year below</p>
+                </div>
+                <div class="gallery-date-picker-body">
+                    <div class="gallery-date-columns">
+                        <div class="gallery-date-col">
+                            <div class="gallery-date-select-label">Month</div>
+                            <div id="gallery-date-month-list" class="gallery-date-col-list"></div>
+                            <input type="hidden" id="gallery-date-month" value="">
+                        </div>
+                        <div class="gallery-date-col">
+                            <div class="gallery-date-select-label">Day</div>
+                            <div id="gallery-date-day-list" class="gallery-date-col-list"></div>
+                            <input type="hidden" id="gallery-date-day" value="">
+                        </div>
+                        <div class="gallery-date-col">
+                            <div class="gallery-date-select-label">Year</div>
+                            <div id="gallery-date-year-list" class="gallery-date-col-list"></div>
+                            <input type="hidden" id="gallery-date-year" value="">
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-date-modal-actions">
+                    <button class="gallery-date-modal-btn gallery-date-modal-clear" id="gallery-date-clear">Clear</button>
+                    <button class="gallery-date-modal-btn gallery-date-modal-cancel" id="gallery-date-cancel">Cancel</button>
+                    <button class="gallery-date-modal-btn gallery-date-modal-ok" id="gallery-date-ok">OK</button>
+                </div>
+            </div>
+        </div>
+        <!-- Custom Alert/Confirm Modal -->
+        <div id="custom-alert-modal" class="custom-alert-modal" style="display: none;">
+          <div class="custom-alert-overlay"></div>
+          <div class="custom-alert-content">
+            <div class="custom-alert-message" id="custom-alert-message"></div>
+            <div class="custom-alert-buttons" id="custom-alert-buttons">
+              <button class="custom-alert-btn custom-alert-btn-primary" id="custom-alert-ok">OK</button>
+            </div>
+          </div>
+        </div>
+    </div>
+    <!-- Manual Options Modal -->
+    <div id="manual-options-modal" class="styles-menu" style="display: none;">
+        <div class="styles-menu-content">
+            <div class="styles-menu-header">
+                <h2>Select Option(s)</h2>
+                <div class="menu-nav-buttons">
+                    <button id="manual-options-nav-up" class="menu-jump-button" title="Previous option">↑</button>
+                    <button id="manual-options-nav-down" class="menu-jump-button" title="Next option">↓</button>
+                    <button id="close-manual-options" class="close-button">×</button>
+                </div>
+            </div>
+            <div class="styles-menu-scroll-container">
+                <div class="mo-preset-name">
+                    <strong id="manual-options-preset-name"></strong>
+                </div>
+                <div class="menu-list" id="manual-options-list"></div>
+            </div>
+            <div class="mo-footer">
+                <button id="confirm-manual-options" class="mo-footer-btn mo-send">
+                    Send
+                </button>
+                <button id="cancel-manual-options" class="mo-footer-btn">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+<!-- Alpha letter jump overlay: shows current letter when jumping alphabetically -->
+    <div id="alpha-letter-overlay">
+        <span class="alpha-overlay-letter">A</span>
+    </div>
+
+<script src="./qrcode.min.js"></script>
+    <script src="./jsQR.js"></script>
+    <script>
+      // FAILSAFE: if the local QR libraries didn't load, fetch each one from
+      // its original CDN. The app only needs these when a QR feature is
+      // actually used, so a slightly late fallback load is safe.
+      (function () {
+        function fallback(globalName, url) {
+          if (window[globalName] !== undefined) return;
+          var s = document.createElement('script');
+          s.src = url;
+          document.head.appendChild(s);
+        }
+        fallback('QRCode', 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js');
+        fallback('jsQR', 'https://unpkg.com/jsqr@1.4.0/dist/jsQR.js');
+      })();
+    </script>
+</body>
+</html>
