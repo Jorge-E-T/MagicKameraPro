@@ -1,7 +1,7 @@
 // Magic Kamera service worker — lets the app open with a weak or no signal.
 // Only the app's own files are cached. Calls to Google Gemini, gofile, preset
 // sources and every non-GET request go straight to the network untouched.
-const CACHE = 'mk-shell-v8';
+const CACHE = 'mk-shell-v10';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.webmanifest', './icons/icon-192.png'])).then(() => self.skipWaiting()));
@@ -22,7 +22,20 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match(req).then(r => r || caches.match('./index.html'))));
     return;
   }
-  // Hashed build files, icons, preview images: saved copy first.
+  // Preview pictures: show the saved copy instantly, but always fetch a fresh
+  // one in the background, so a picture you replace on GitHub (same name)
+  // shows up on the next visit instead of being stuck on the old copy.
+  if (url.pathname.includes('/public/')) {
+    e.respondWith(caches.open(CACHE).then(c => c.match(req).then(hit => {
+      const fresh = fetch(req).then(res => {
+        if (res.ok) c.put(req, res.clone()); else if (res.status === 404) c.delete(req);
+        return res;
+      }).catch(() => hit);
+      return hit || fresh;
+    })));
+    return;
+  }
+  // Hashed build files and icons: saved copy first.
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
     return res;
