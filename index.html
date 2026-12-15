@@ -13,8 +13,8 @@
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./icons/icon-192.png">
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-  <script type="module" crossorigin src="./assets/main-soFwZGfY.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-B4Nr4y8b.css">
+  <script type="module" crossorigin src="./assets/main-bXOxaTFm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-C9zVm9UM.css">
 </head>
 <body>
     <div id="app">
@@ -53,11 +53,11 @@
             <div class="camera-viewfinder"></div>
         </div>
     </div>
-    <h1 class="magic-title">✨ Magic Kamera ✨</h1>
-    <p class="start-text">Tutorial located in menu (☰) under settings (⚙️)</p>
+    <h1 class="magic-title">Magic Kamera</h1>
+    <p class="start-text">Point, shoot, and let AI develop the picture.</p>
     <div style="display:flex;gap:3vw;justify-content:center;align-items:center;width:100%;">
         <button id="start-button" class="start-button" style="min-width:0;flex:1;max-width:42vw;padding:5vw 3vw;font-size:5vw;">Start</button>
-        <button id="splash-tour-button" class="start-button" style="min-width:0;flex:1;max-width:42vw;padding:5vw 3vw;font-size:5vw;background:linear-gradient(135deg,#333 0%,#111 100%);border-color:#FE5F00;box-shadow:0 6px 25px rgba(254,95,0,0.3);">▶ Tour</button>
+        <button id="splash-tour-button" class="start-button" style="min-width:0;flex:1;max-width:42vw;padding:5vw 3vw;font-size:5vw;background:linear-gradient(135deg,#333 0%,#111 100%);border-color:#FE5F00;box-shadow:0 6px 25px rgba(254,95,0,0.3);">Take the tour</button>
     </div>
     <p id="app-version" style="font-size:10px;color:#888;margin-top:8px;"></p>
     </div>
@@ -151,14 +151,14 @@
         
         <!-- Sync Button -->
         <button id="sync-button" class="sync-button" title="Sync Queued Photos" style="display: none;">
-    <span class="sync-spin-icon"></span><span class="sync-emoji-icon">🔄</span><span class="sync-label">Sync (<span id="sync-count">0</span>)</span>
+    <span class="sync-spin-icon"></span><span class="sync-emoji-icon"><svg class="mk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/></svg></span><span class="sync-label">Sync (<span id="sync-count">0</span>)</span>
 </button>
         
         <!-- Unified Menu -->
         <div id="unified-menu" class="styles-menu" style="display: none;">
             <div class="styles-menu-content">
                 <div class="styles-menu-header">
-                    <h2>MENU</h2>
+                    <h2>Menu</h2>
                     <div class="menu-nav-buttons">
                         <button id="menu-add-preset-button" class="menu-jump-button" title="Add Preset">+</button>
                         <button id="settings-menu-button" class="menu-jump-button" title="Settings">⚙️</button>
@@ -189,7 +189,7 @@
         <div id="settings-submenu" class="submenu" style="display: none;">
             <div class="submenu-content">
                 <div class="submenu-header">
-                    <h3>SETTINGS</h3>
+                    <h3>Settings</h3>
                     <div class="menu-nav-buttons">
                         <button id="settings-jump-up" class="menu-jump-button" title="Scroll up">↑</button>
                         <button id="settings-jump-down" class="menu-jump-button" title="Scroll down">↓</button>
@@ -200,7 +200,7 @@
                     <!-- AI Engine: rabbit r1 magic on the r1, Google Gemini on phones -->
                     <div class="menu-section">
                         <button id="ai-engine-settings-button" class="menu-section-button">
-                            <span class="menu-section-title">✨ AI Engine</span>
+                            <span class="menu-section-title">AI Engine</span>
                             <span id="ai-engine-hint" class="menu-section-value">rabbit r1 magic</span>
                             <span class="menu-section-arrow">›</span>
                         </button>
@@ -209,7 +209,7 @@
                     <!-- Claude Helper (phones/computers): fixes blocked prompts, writes presets -->
                     <div class="menu-section" id="claude-helper-section">
                         <button id="claude-helper-button" class="menu-section-button">
-                            <span class="menu-section-title">🤖 Claude Helper</span>
+                            <span class="menu-section-title">Claude Helper</span>
                             <span id="claude-helper-hint" class="menu-section-value">Writes &amp; fixes prompts</span>
                             <span class="menu-section-arrow">›</span>
                         </button>
@@ -378,7 +378,7 @@
         <div id="reset-database-submenu" class="submenu" style="display: none;">
             <div class="submenu-content" style="position:relative;">
                 <div class="submenu-header">
-                    <h3>RESET DATABASE</h3>
+                    <h3>Reset database</h3>
                     <button id="reset-database-back" class="close-button">×</button>
                 </div>
                 <!-- Scrollable checklist -->
@@ -526,7 +526,7 @@
         <div id="restore-deleted-submenu" class="submenu" style="display: none;">
             <div class="submenu-content">
                 <div class="submenu-header">
-                    <h3>RESTORE DELETED ITEMS</h3>
+                    <h3>Restore deleted items</h3>
                     <button id="restore-deleted-back" class="close-button">×</button>
                 </div>
                 <div class="pfs-tab-bar">
@@ -561,7 +561,7 @@
         <div id="resolution-submenu" class="submenu" style="display: none;">
             <div class="submenu-content">
                 <div class="submenu-header">
-                    <h3>RESOLUTION</h3>
+                    <h3>Resolution</h3>
                     <button id="resolution-back" class="close-button">×</button>
                 </div>
                 <div id="resolution-list" class="submenu-list">
@@ -574,7 +574,7 @@
 <div id="aspect-ratio-submenu" class="submenu" style="display: none;">
     <div class="submenu-content">
         <div class="submenu-header">
-            <h3>ASPECT RATIO</h3>
+            <h3>Aspect ratio</h3>
             <button id="aspect-ratio-back" class="close-button">×</button>
         </div>
         <div class="submenu-list">
@@ -594,7 +594,7 @@
         <div id="burst-submenu" class="submenu" style="display: none;">
             <div class="submenu-content">
                 <div class="submenu-header">
-                    <h3>BURST SETTINGS</h3>
+                    <h3>Burst</h3>
                     <button id="burst-back" class="close-button">×</button>
                 </div>
                 <div class="submenu-list">
@@ -632,7 +632,7 @@
 <div id="timer-settings-submenu" class="submenu" style="display: none;">
     <div class="submenu-content">
         <div class="submenu-header">
-            <h3>TIMER SETTINGS</h3>
+            <h3>Timer</h3>
             <button id="timer-settings-back" class="close-button">×</button>
         </div>
         <div class="submenu-list">
@@ -673,7 +673,7 @@
 <div id="preset-file-settings-submenu" class="submenu" style="display: none;">
     <div class="submenu-content">
         <div class="submenu-header">
-            <h3>PRESET FILE SETTINGS</h3>
+            <h3>Preset file settings</h3>
             <button id="preset-file-settings-back" class="close-button">×</button>
         </div>
         <!-- Sticky tab bar -->
@@ -740,14 +740,14 @@
 <div id="master-prompt-submenu" class="submenu" style="display: none;">
     <div class="submenu-content">
         <div class="submenu-header">
-            <h3>MASTER PROMPT</h3>
+            <h3>Master prompt</h3>
             <button id="master-prompt-toggle-btn" class="close-button" style="width:auto;padding:0 3vw;font-size:3.8vw;font-weight:700;margin-right:2vw;">OFF</button>
             <button id="master-prompt-back" class="close-button">×</button>
         </div>
         <!-- Sticky ADD / REMOVE toolbar -->
         <div id="mp-toolbar" style="display:flex;align-items:center;padding:2vw;background:#000;border-bottom:1px solid #333;flex-shrink:0;gap:2vw;">
-            <button id="mp-add-btn" class="close-button" style="width:auto;padding:0 4vw;font-size:3.8vw;font-weight:700;height:7vw;min-height:0;">ADD</button>
-            <button id="mp-remove-btn" class="close-button" style="width:auto;padding:0 4vw;font-size:3.8vw;font-weight:700;height:7vw;min-height:0;">REMOVE</button>
+            <button id="mp-add-btn" class="close-button" style="width:auto;padding:0 4vw;font-size:3.8vw;font-weight:700;height:7vw;min-height:0;">Add</button>
+            <button id="mp-remove-btn" class="close-button" style="width:auto;padding:0 4vw;font-size:3.8vw;font-weight:700;height:7vw;min-height:0;">Remove</button>
             <button id="mp-remove-confirm-btn" class="close-button" style="display:none;width:auto;padding:0 4vw;font-size:3.8vw;font-weight:700;height:7vw;min-height:0;background:#d32f2f;border-color:#d32f2f;color:#fff;">DELETE</button>
             <button id="mp-remove-cancel-btn" class="close-button" style="display:none;width:auto;padding:0 4vw;font-size:3.8vw;font-weight:700;height:7vw;min-height:0;">CANCEL</button>
         </div>
@@ -762,7 +762,7 @@
         <div id="motion-submenu" class="submenu" style="display: none;">
             <div class="submenu-content">
                 <div class="submenu-header">
-                    <h3>MOTION DETECTION</h3>
+                    <h3>Motion detection</h3>
                     <button id="motion-back" class="close-button">×</button>
                 </div>
                 <div class="submenu-list">
@@ -818,7 +818,7 @@
 <div id="visible-presets-submenu" class="submenu" style="display: none;">
     <div class="submenu-content">
         <div class="submenu-header">
-    <h3>VISIBLE PRESETS (<span id="visible-presets-count">0</span>)</h3>
+    <h3>Visible presets (<span id="visible-presets-count">0</span>)</h3>
     <div class="menu-nav-buttons">
         <button id="visible-presets-jump-up" class="menu-jump-button" title="Scroll up">↑</button>
         <button id="visible-presets-jump-down" class="menu-jump-button" title="Scroll down">↓</button>
@@ -848,7 +848,7 @@
         <div id="preset-builder-submenu" class="submenu" style="display: none;">
             <div class="submenu-content">
                 <div class="submenu-header">
-    <h3>PRESET BUILDER</h3>
+    <h3>Preset builder</h3>
     <div class="menu-nav-buttons">
         <button id="preset-builder-delete" class="menu-jump-button" style="display: none; background: #d32f2f;">Delete</button>
         <button id="preset-builder-save" class="menu-jump-button">Save</button>
@@ -1111,7 +1111,7 @@
         <div id="import-resolution-submenu" class="submenu" style="display: none;">
             <div class="submenu-content">
                 <div class="submenu-header">
-                    <h3>IMPORT SETTINGS</h3>
+                    <h3>Import settings</h3>
                     <button id="import-resolution-back" class="close-button">×</button>
                 </div>
                 <div class="submenu-list">
@@ -1128,7 +1128,7 @@
         <div id="tutorial-submenu" class="submenu" style="display: none;">
             <div class="submenu-content">
                 <div class="submenu-header">
-                    <h3>TUTORIAL</h3>
+                    <h3>Tutorial</h3>
                     <div class="menu-nav-buttons">
                         <button id="back-to-glossary" class="menu-jump-button" style="display: none; margin-right: auto;">Index</button>
                         <button id="tutorial-back" class="close-button">×</button>
@@ -1136,22 +1136,23 @@
                 </div>
                 <!-- Glossary Menu -->
                 <div id="tutorial-glossary" class="tutorial-glossary">
-                    <h4 class="glossary-title">Quick Navigation</h4>
-                    <button id="start-guided-tour" style="display:block;width:100%;margin-bottom:2vw;padding:2vw;background:#FE5F00;color:#000;border:none;border-radius:2vw;font-size:4vw;font-weight:700;cursor:pointer;">▶ Start Audio Guided Tour</button>
+                    <h4 class="glossary-title">Jump to a chapter</h4>
+                    <button id="start-guided-tour" style="display:block;width:100%;margin-bottom:2vw;padding:2vw;background:#FE5F00;color:#000;border:none;border-radius:2vw;font-size:4vw;font-weight:700;cursor:pointer;">Start the audio guided tour</button>
                     <div class="glossary-items">
-                        <button class="glossary-item" data-section="navigating">📖 Navigating the Tutorial</button>
-                        <button class="glossary-item" data-section="getting-started">🚀 Getting Started</button>
-                        <button class="glossary-item" data-section="phones">📱 Phones &amp; Computers</button>
-                        <button class="glossary-item" data-section="basic-controls">📸 Basic Controls</button>
-                        <button class="glossary-item" data-section="ai-presets">✨ AI Presets</button>
-                        <button class="glossary-item" data-section="special-modes">🎯 Special Modes</button>
-                        <button class="glossary-item" data-section="gallery-features">🖼️ Gallery Features</button>
-                        <button class="glossary-item" data-section="uploading-images">📥 Uploading Images</button>
-                        <button class="glossary-item" data-section="edit-image">✏️ Edit Image Features</button>
-                        <button class="glossary-item" data-section="settings">⚙️ Settings</button>
-                        <button class="glossary-item" data-section="tips-tricks">💡 Tips & Tricks</button>
-                        <button class="glossary-item" data-section="advanced-features">🔧 Advanced Features</button>
-                        <button class="glossary-item" data-section="troubleshooting">🔍 Troubleshooting</button>
+                        <button class="glossary-item" data-section="navigating">Navigating the Tutorial</button>
+                        <button class="glossary-item" data-section="getting-started">Getting Started</button>
+                        <button class="glossary-item" data-section="phones">Phones &amp; Computers</button>
+                        <button class="glossary-item" data-section="icons">Icons</button>
+                        <button class="glossary-item" data-section="basic-controls">Basic Controls</button>
+                        <button class="glossary-item" data-section="ai-presets">AI Presets</button>
+                        <button class="glossary-item" data-section="special-modes">Special Modes</button>
+                        <button class="glossary-item" data-section="gallery-features">Gallery Features</button>
+                        <button class="glossary-item" data-section="uploading-images">Uploading Images</button>
+                        <button class="glossary-item" data-section="edit-image">Edit Image Features</button>
+                        <button class="glossary-item" data-section="settings">Settings</button>
+                        <button class="glossary-item" data-section="tips-tricks">Tips & Tricks</button>
+                        <button class="glossary-item" data-section="advanced-features">Advanced Features</button>
+                        <button class="glossary-item" data-section="troubleshooting">Troubleshooting</button>
                     </div>
                 </div>
                 <!-- Tutorial Content -->
@@ -1170,7 +1171,7 @@
                     
                     <!-- Getting Started -->
                     <div id="section-navigating" class="tutorial-section">
-                        <h4 class="tutorial-heading">📖 Navigating the Tutorial</h4>
+                        <h4 class="tutorial-heading">Navigating the Tutorial</h4>
                         <p class="tutorial-text">
                             <strong>Opening a section:</strong> Tap any section heading to open it. Tap the same heading again to close it. Only the section you choose from the list above stays open, so you never have to scroll past chapters you did not ask for.<br><br>
 
@@ -1187,7 +1188,7 @@
                     </div>
 
                     <div id="section-getting-started" class="tutorial-section">
-                        <h4 class="tutorial-heading">🚀 Getting Started</h4>
+                        <h4 class="tutorial-heading">Getting Started</h4>
                         <p class="tutorial-text">
                             Magic Kamera MDRE is a powerful plugin for the Rabbit r1 that transforms your photos with many AI-powered presets. Point, shoot, and watch your images come to life with artistic styles, effects, and transformations. Customize captured photos to create your own presets or re-prompt captured photos. You can do things you cannot do with regular Magic Camera (eg. zoom in/out, import photos, combine photos, layer presets, re-prompt photos, timer and burst).  Magic Kamera can also work as a security device with motion detection. A collaboration between M Domko, Ron G, SimonB, Orville, WWTV, PixelsandFrames and RabbitJesus(JET).
                         </p>
@@ -1195,7 +1196,7 @@
 
                     <!-- Basic Controls -->
                    <div id="section-phones" class="tutorial-section">
-                        <h4 class="tutorial-heading">📱 Phones &amp; Computers</h4>
+                        <h4 class="tutorial-heading">Phones &amp; Computers</h4>
                         <p class="tutorial-text">
                             Magic Kamera runs on the rabbit r1, Android phones (including Samsung Galaxy), iPhones and computers. Every feature works everywhere; only the controls and the AI engine change.<br><br>
                             <strong>Where the magic happens:</strong> On the r1, photos go to rabbit's own image AI and land in your Rabbit Hole and Magic Gallery, free, as always. On phones and computers Magic Kamera uses one of four AI artists and saves the finished picture straight into your Magic Kamera gallery, next to the original.<br><br>
@@ -1209,28 +1210,40 @@
                             <strong>Shutter (replaces the side button):</strong> Tap the big shutter to take a photo — it does everything the side button does on the camera screen, including Timer, Burst, Motion Detection, Multi, Layer and Combine. Hold the shutter, or the 🎙️ mic, to speak a preset; release to take the photo. If your phone can't listen, a box opens so you can type the preset instead.<br><br>
                             <strong>‹ › and swiping (replace the scroll wheel):</strong> Tap the arrows or swipe the preset name sideways to change presets. Tap the preset name to open the full preset menu. Everywhere else, scroll lists with your finger.<br><br>
                             <strong>✨ AI darkroom:</strong> The sparkle button left of the shutter shows photos the AI is still developing — the shutter ring glows violet while one is in progress. Photos wait safely here if you are offline or Google is busy, and send on their own later. If one is stopped by a content filter, switch to another artist and tap Retry, or tap Edit prompt to reword it.<br><br>
-                            <strong>Import from your phone:</strong> In the gallery tap Import, then 🖼️ Choose from Photos to pick one or many pictures. QR import still works too. The same button appears when adding preview images in Preset File Settings.<br><br>
+                            <strong>Import from your phone:</strong> In the gallery tap Import, then Choose from Photos to pick one or many pictures. QR import still works too. The same button appears when adding preview images in Preset File Settings.<br><br>
                             <strong>💾 SAVE / 📲 SAVE:</strong> In the image viewer, SAVE sends the photo to your phone's photo library (on iPhone choose Save Image from the share sheet). EXPORT to gofile.io still works for sharing with other devices.<br><br>
                             <strong>Install it like an app:</strong> iPhone — in Safari tap Share, then Add to Home Screen. Android — open the browser menu (⋮) and tap Install app or Add to Home screen. It then opens full screen and works with a weak signal.<br><br>
                             <strong>Computers:</strong> Space bar = side button (hold Space to speak a preset), ↑ ↓ = scroll wheel. On large screens the app appears as a phone-sized window.
                         </p>
                     </div>
 
+                   <div id="section-icons" class="tutorial-section">
+                        <h4 class="tutorial-heading">Icons</h4>
+                        <div class="tutorial-text">
+                            <p>Every button uses one of these drawn icons. On phones and computers the name is written under the camera and viewer buttons; on the r1 there is only room for the icon, so this page is the key. A button that is <strong>on</strong> turns orange with a small orange dot. Violet means the AI is still working on a photo.</p>
+                            <h5 class="mk-guide-title">Camera screen</h5><ul class="mk-icon-guide"><li><i class="mk-ti" data-icon="menu"></i><span><strong>Menu:</strong> Round button, top-left. Opens presets, settings and this tutorial.</span></li><li><i class="mk-ti" data-icon="flip"></i><span><strong>Switch Camera:</strong> Round button, top-right. Front or back camera.</span></li><li><i class="mk-ti" data-icon="master"></i><span><strong>Master:</strong> Left strip. Master Prompt on or off; adds your own words to every preset.</span></li><li><i class="mk-ti" data-icon="options"></i><span><strong>Options:</strong> Left strip. Choose a preset's options yourself instead of at random.</span></li><li><i class="mk-ti" data-icon="gallery"></i><span><strong>Gallery:</strong> Left strip. Your saved photos.</span></li><li><i class="mk-ti" data-icon="random"></i><span><strong>Random:</strong> Right strip (dice). A surprise preset for every photo.</span></li><li><i class="mk-ti" data-icon="motion"></i><span><strong>Motion:</strong> Right strip (radio waves). Takes a photo when something moves.</span></li><li><i class="mk-ti" data-icon="burst"></i><span><strong>Burst:</strong> Right strip (photos with a lightning bolt). Several photos in one press.</span></li><li><i class="mk-ti" data-icon="timer"></i><span><strong>Timer:</strong> Right strip (stopwatch). Countdown before each photo.</span></li><li><i class="mk-ti" data-icon="multi"></i><span><strong>Multi:</strong> Right strip (film strip). Up to 20 presets on one photo.</span></li><li><i class="mk-ti" data-icon="combine"></i><span><strong>Combine:</strong> Right strip (two squares). Two pictures combined into one.</span></li><li><i class="mk-ti" data-icon="layer"></i><span><strong>Layer:</strong> Right strip (stacked layers). Up to 5 presets blended together.</span></li></ul>
+                            <h5 class="mk-guide-title">Shutter row (phones and computers)</h5><ul class="mk-icon-guide"><li><i class="mk-ti" data-icon="darkroom"></i><span><strong>AI Darkroom:</strong> Left of the shutter. Photos the AI is still working on, and any that need a retry.</span></li><li><i class="mk-ti" data-icon="mic"></i><span><strong>Voice:</strong> Right of the shutter. Hold and speak a preset.</span></li><li><i class="mk-ti" data-icon="sparkle"></i><span><strong>AI switcher:</strong> Above the preset name. Pick which AI makes your pictures.</span></li><li><i class="mk-ti" data-icon="left"></i><span><strong>Previous and Next:</strong> Either side of the preset name. Change preset.</span></li></ul>
+                            <h5 class="mk-guide-title">Photo viewer</h5><ul class="mk-icon-guide"><li><i class="mk-ti" data-icon="trash"></i><span><strong>Delete:</strong> Top-left. Deletes this photo.</span></li><li><i class="mk-ti" data-icon="close"></i><span><strong>Close:</strong> Top-right. Back to the gallery.</span></li><li><i class="mk-ti" data-icon="save"></i><span><strong>Save:</strong> Right strip, phones and computers. Saves the picture to your device.</span></li><li><i class="mk-ti" data-icon="edit"></i><span><strong>Edit:</strong> Right strip (pencil). Opens the image editor.</span></li><li><i class="mk-ti" data-icon="export"></i><span><strong>Export:</strong> Right strip (arrow out of a tray). Uploads to gofile.io and shows a QR code.</span></li><li><i class="mk-ti" data-icon="layer"></i><span><strong>Layer on a photo:</strong> Right strip. Several presets on this photo.</span></li><li><i class="mk-ti" data-icon="game"></i><span><strong>Game:</strong> Right strip (game controller). Play a preset as a game.</span></li><li><i class="mk-ti" data-icon="sparkle"></i><span><strong>Magic:</strong> Bottom bar. Transforms the photo with the loaded preset.</span></li></ul>
+                            <h5 class="mk-guide-title">Image editor</h5><ul class="mk-icon-guide"><li><i class="mk-ti" data-icon="draw"></i><span><strong>Draw:</strong> Brush. Draw on the photo or a blank canvas.</span></li><li><i class="mk-ti" data-icon="zoom"></i><span><strong>Zoom:</strong> Magnifier with a plus. Zoom and pan.</span></li><li><i class="mk-ti" data-icon="crop"></i><span><strong>Crop:</strong> Crop corners.</span></li><li><i class="mk-ti" data-icon="rotate"></i><span><strong>Rotate:</strong> Circular arrow. Turns 90 degrees per tap.</span></li><li><i class="mk-ti" data-icon="sharpen"></i><span><strong>Sharpen:</strong> Diamond. Crisper edges.</span></li><li><i class="mk-ti" data-icon="auto"></i><span><strong>Auto:</strong> Magic wand. Balances brightness, contrast and colour.</span></li><li><i class="mk-ti" data-icon="vivid"></i><span><strong>Vivid:</strong> Drop. Richer colours.</span></li><li><i class="mk-ti" data-icon="warm"></i><span><strong>Warm:</strong> Sun. Warmer tones.</span></li><li><i class="mk-ti" data-icon="cool"></i><span><strong>Cool:</strong> Snowflake. Cooler, bluer tones.</span></li><li><i class="mk-ti" data-icon="bw"></i><span><strong>B&amp;W:</strong> Half-filled circle. Black and white.</span></li><li><i class="mk-ti" data-icon="fade"></i><span><strong>Fade:</strong> Fading lines. Softer contrast.</span></li></ul>
+                            <h5 class="mk-guide-title">Menus and settings</h5><ul class="mk-icon-guide"><li><i class="mk-ti" data-icon="plus"></i><span><strong>Add:</strong> Orange round button in the Menu header. Build a new preset.</span></li><li><i class="mk-ti" data-icon="gear"></i><span><strong>Settings:</strong> Opens settings.</span></li><li><i class="mk-ti" data-icon="up"></i><span><strong>Up and Down:</strong> Jump through long lists.</span></li><li><i class="mk-ti" data-icon="close"></i><span><strong>Exit a screen:</strong> The × button closes the screen you are on.</span></li></ul>
+                        </div>
+                    </div>
+
                    <div id="section-basic-controls" class="tutorial-section">
-                        <h4 class="tutorial-heading">📸 Basic Controls</h4>
+                        <h4 class="tutorial-heading">Basic Controls</h4>
                         <p class="tutorial-text">
                             <strong>Press Side Button:</strong> Take a photo. Click side button to take a picture with a selected preset or long press the side button to speak your preset.<br>
                             <strong>Scroll Wheel Up/Down:</strong> Change visible AI presets<br>
-                            <strong>Camera Button (📷):</strong> Switch between front (selfie)/back camera<br>
-                            <strong>Menu Button (☰):</strong> Access settings and presets. The main menu has a settings button (⚙️) to access settings and a <strong>+</strong> button in the header to build new presets with the Preset Builder.<br>
-                            <strong>Gallery Button (🖼️):</strong> View/Modify/Delete saved photos and re-prompt.<br>
+                            <strong>Switch Camera Button:</strong> <i class="mk-ti" data-icon="flip"></i> The round button in the top-right corner. Switches between the front (selfie) and back camera.<br>
+                            <strong>Menu Button:</strong> <i class="mk-ti" data-icon="menu"></i> The round button in the top-left corner. Access settings and presets. The main menu has a settings button <i class="mk-ti" data-icon="gear"></i> to access settings and a <strong>+</strong> button in the header to build new presets with the Preset Builder.<br>
+                            <strong>Gallery Button:</strong> <i class="mk-ti" data-icon="gallery"></i> At the bottom of the left strip. View/Modify/Delete saved photos and re-prompt.<br>
                             <strong>New Photo Button:</strong> Appears with a preview of the captured image. Return to live camera after capture by pressing the NEW PHOTO button. Can also be done with side button. Click side button to take a picture with a selected preset or long press the side button to speak your preset.
                         </p>
                     </div>
 
                     <!-- AI Presets -->
                    <div id="section-ai-presets" class="tutorial-section">
-                        <h4 class="tutorial-heading">✨ AI Presets</h4>
+                        <h4 class="tutorial-heading">AI Presets</h4>
                         <p class="tutorial-text">
                             Browse <span id="tutorial-preset-count">800</span> unique and fun AI presets! We are constantly updating and adding presets. Scroll through styles like Impressionism, Cyberpunk, Anime Art, Watercolor, Caricature, and much more. The current preset name appears at the bottom of the main screen. Each preset transforms your photo with a specific artistic style or effect. Some presets are created to truly randomize(using the RonDom Method©) options within the preset and you can also enable MANUALLY SELECT OPTIONS to select which of the options you want to create in the final image.<br>
                         <strong>🔊 Hear Preset Info:</strong> When browsing presets in the IMPORT PRESETS menu, tap any preset ONCE to open the description of the preset and then hard press while the description is visible to hear its description read aloud. Use the 🔊 mute button in the header to toggle audio on or off.
@@ -1239,25 +1252,25 @@
 
                     <!-- Special Modes -->
                     <div id="section-special-modes" class="tutorial-section">
-                        <h4 class="tutorial-heading">🎯 Special Modes (Right Carousel)</h4>
+                        <h4 class="tutorial-heading">Special Modes (Right Strip)</h4>
                         <h5 style="color: #ffffff; font-style: italic; margin-bottom: 10px; font-size: 6vw; font-weight: 700;">
     *Single click (Default) on the main camera screen to hide/reveal buttons*
 </h5>
                         <p class="tutorial-text">
-                            <strong>🎲 Random Mode:</strong> Surprises you with a random preset for each photo, selecting from favorites only if any favorites are selected. If no favorites are selected, it selects from all visible presets.<br>
-                            <strong>⏱️ Timer Mode:</strong> Set a countdown (3-10s) and optional repeat intervals<br>
-                            <strong>📸⚡ Burst Mode:</strong> Capture 2-10 photos rapidly (slow/medium/fast)<br>
-                            <strong>👁️ Motion Detection:</strong> Automatically captures when movement is detected. Interval settings for repeat capture. Repeat capture is default. You must uncheck repeat capture to do single capture. Select start delay from 3 seconds to 30 minutes. This mode triggers when you press the eye icon and activates/starts when you press the side button. Motion detection deactivates/stops when you press the eye icon again. The eye pulses if motion detection is triggered.<br>
-                            <strong>🎞️ Multi Preset:</strong> Select up to 20 presets to apply to a single photo in sequence. Tap the 🎞️ MULTI button in the carousel to open the preset selector. Choose your presets and tap Apply Selected. The footer and screen will show MULTI PRESETS while active. When you take a photo, all selected presets are queued and sent one by one with a 3 second interval between each. Works with Timer Mode. Cannot be used with Burst, Motion Detection, Random Mode, or No Magic Mode. If Manually Select Options is enabled, you will be prompted to choose options for each selected preset before the photo is taken (If you click CANCEL, it will randomize your option); on later photos you'll be asked whether to reuse the same options. Multi preset stays active for as many photos as you like — tap the lit 🎞️ MULTI button to turn it off. Triple clicking the x next to the text field clears the selected picks.<br>
-                            <strong>🖼️🖼️ Combine images:</strong> Works with either a selected preset or by speaking your preset. Take a picture of two images to combine them to feed to r1 thereby creating AI generated images from two images. Only works with random mode or multi-select presets mode in main camera screen.<br>
-                            <strong>📑 Layer presets:</strong> Select up to 5 presets to combine and apply to a photo. Tap the 📑 LAYER button in the carousel to open the preset selector. Choose your presets starting with the primary (or dominant) layer. Then select up to 4 more presets to add as layers to that primary preset. Once you finish selecting, tap Apply Selected. Cannot be used with Random Mode or No Magic Mode. If Manually Select Options is enabled, you will be prompted to choose options for each selected preset before the photo is taken; on later photos you'll be asked whether to reuse the same options. Once Layer is enabled, it keeps applying the same chosen layers until it is disabled.<br>
-                            <strong>📝 MASTER and 🎛️ OPTIONS Buttons (Left Carousel):</strong> Below the Menu (☰) button on the left side within a carousel(which also includes the MENU (☰) and GALLERY (🖼️) Buttons). The MASTER button (📝) accesses Master Prompt settings. Glows green when enabled. The OPTIONS (🎛️) button toggles Manually Select Options mode on or off. Glows green when enabled. All the camera buttons (except for the switch camera (📷) button) are in carousels and are visible by default. However, you can hide them (except for the switch camera (📷) button) by single clicking on the main camera screen to hide/reveal buttons. This may be adjusted in the Button Settings subsection within settings.<br><br>
+                            <strong><i class="mk-ti" data-icon="random"></i> Random Mode:</strong> (dice) Surprises you with a random preset for each photo, selecting from favorites only if any favorites are selected. If no favorites are selected, it selects from all visible presets.<br>
+                            <strong><i class="mk-ti" data-icon="timer"></i> Timer Mode:</strong> (stopwatch) Set a countdown (3-10s) and optional repeat intervals<br>
+                            <strong><i class="mk-ti" data-icon="burst"></i> Burst Mode:</strong> (stacked photos with a lightning bolt) Capture 2-10 photos rapidly (slow/medium/fast)<br>
+                            <strong><i class="mk-ti" data-icon="motion"></i> Motion Detection:</strong> (radio waves) Automatically captures when movement is detected. Interval settings for repeat capture. Repeat capture is default. You must uncheck repeat capture to do single capture. Select start delay from 3 seconds to 30 minutes. This mode triggers when you press the Motion button and activates/starts when you press the side button (or the shutter on a phone). Motion detection deactivates/stops when you press the Motion button again. The Motion button turns orange with a small dot while it is on.<br>
+                            <strong><i class="mk-ti" data-icon="multi"></i> Multi Preset:</strong> (film strip) Select up to 20 presets to apply to a single photo in sequence. Tap the Multi button (film strip) in the right strip to open the preset selector. Choose your presets and tap Apply Selected. The footer and screen will show MULTI PRESETS while active. When you take a photo, all selected presets are queued and sent one by one with a 3 second interval between each. Works with Timer Mode. Cannot be used with Burst, Motion Detection, Random Mode, or No Magic Mode. If Manually Select Options is enabled, you will be prompted to choose options for each selected preset before the photo is taken (If you click CANCEL, it will randomize your option); on later photos you'll be asked whether to reuse the same options. Multi preset stays active for as many photos as you like — tap the orange Multi button to turn it off. Triple clicking the x next to the text field clears the selected picks.<br>
+                            <strong><i class="mk-ti" data-icon="combine"></i> Combine images:</strong> (two overlapping squares) Works with either a selected preset or by speaking your preset. Take a picture of two images to combine them to feed to r1 thereby creating AI generated images from two images. Only works with random mode or multi-select presets mode in main camera screen.<br>
+                            <strong><i class="mk-ti" data-icon="layer"></i> Layer presets:</strong> (stacked layers) Select up to 5 presets to combine and apply to a photo. Tap the Layer button (stacked layers) in the right strip to open the preset selector. Choose your presets starting with the primary (or dominant) layer. Then select up to 4 more presets to add as layers to that primary preset. Once you finish selecting, tap Apply Selected. Cannot be used with Random Mode or No Magic Mode. If Manually Select Options is enabled, you will be prompted to choose options for each selected preset before the photo is taken; on later photos you'll be asked whether to reuse the same options. Once Layer is enabled, it keeps applying the same chosen layers until it is disabled.<br>
+                            <strong><i class="mk-ti" data-icon="master"></i> MASTER and <i class="mk-ti" data-icon="options"></i> OPTIONS Buttons (Left Strip):</strong> Master (lines with a pen), Options (sliders) and Gallery (picture) share the strip on the left side, below the round Menu button in the top-left corner. The MASTER button accesses Master Prompt settings. The OPTIONS button toggles Manually Select Options mode on or off. Each turns orange with a small dot when it is on. All the camera buttons except the round switch camera button (top-right) are visible by default. You can hide them by single clicking on the main camera screen to hide/reveal buttons. This may be adjusted in the Button Settings subsection within settings. On the r1 the buttons show icons only; the Icons chapter shows what each one means.<br><br>
                         </p>
                     </div>
 
                     <!-- Gallery Features -->
                     <div id="section-gallery-features" class="tutorial-section">
-                        <h4 class="tutorial-heading">🖼️ Gallery Features</h4>
+                        <h4 class="tutorial-heading">Gallery Features</h4>
                         <p class="tutorial-text">
                             <strong>Import Photos:</strong> Click the Import button in the gallery list view (full instructions under Uploading Images below).<br><br>
 
@@ -1275,17 +1288,17 @@
 
                             <strong>View Photos:</strong> Tap any image to view it full-screen. The viewer is redesigned to give your photo maximum screen space. Touch swipe up or down to cycle through other images within the gallery root directory or user folder.<br><br>
 
-                            <strong>Preset Header:</strong> At the very top of the image viewer, a header shows the name of the currently loaded preset. If no preset is loaded it reads NO PRESET LOADED. If a preset is loaded, tap the header to read and hear the preset name and the first sentence of its description. <br><br>
+                            <strong>Preset Header:</strong> At the very top of the image viewer, a header shows the name of the currently loaded preset. If no preset is loaded it reads "No preset loaded". If a preset is loaded, tap the header to read and hear the preset name and the first sentence of its description. <br><br>
 
-                            <strong>Delete (🗑️) and Close (×):</strong> Delete button, located at the top-left, deletes the selected image, Close (x) button, located at the top-right, closes the single image viewer. <br><br>
+                            <strong>Delete and Close:</strong> <i class="mk-ti" data-icon="trash"></i> <i class="mk-ti" data-icon="close"></i> Delete button, located at the top-left, deletes the selected image, Close (x) button, located at the top-right, closes the single image viewer. <br><br>
 
-                            <strong>Master and Options Buttons:</strong> Located below the delete button on the left side within a carousel. The MASTER button accesses Master Prompt settings. Glows green when enabled. The OPTIONS button toggles Manually Select Options mode on or off. Glows green when enabled. These buttons are visible by default. However, you can hide them by single clicking the screen. Single click again to reveal them. This is the default setting and may be adjusted in the Button Settings submenu within the settings<br><br>
+                            <strong>Master and Options Buttons:</strong> Located below the delete button on the left side within a carousel. The MASTER button (lines with a pen) accesses Master Prompt settings. The OPTIONS button (sliders) toggles Manually Select Options mode on or off. Each turns orange with a small dot when it is on. These buttons are visible by default. However, you can hide them by single clicking the screen. Single click again to reveal them. This is the default setting and may be adjusted in the Button Settings submenu within the settings<br><br>
 
-                            <strong>Edit and Export Images:</strong> The image viewer screen right carousel contains four buttons — ✏️ EDIT (opens the image editor), 📤 EXPORT (uploads to gofile.io), 📑 LAYER (combine and apply multiple presets to a single image), and 🎲 GAME (play a preset as a game against the program). For LAYER, select primary preset and then add up to 4 more layers (5 in all). Single click (default) on the image viewer screen to hide the carousels.<br><br>
+                            <strong>Edit and Export Images:</strong> The image viewer screen right carousel contains these buttons — <i class="mk-ti" data-icon="edit"></i> EDIT (pencil, opens the image editor), <i class="mk-ti" data-icon="export"></i> EXPORT (arrow out of a tray, uploads to gofile.io), <i class="mk-ti" data-icon="layer"></i> LAYER (stacked layers, combine and apply multiple presets to a single image), and <i class="mk-ti" data-icon="game"></i> GAME (game controller, play a preset as a game against the program). On phones and computers a <i class="mk-ti" data-icon="save"></i> SAVE button (down arrow) at the top saves the picture to your device. For LAYER, select primary preset and then add up to 4 more layers (5 in all). Single click (default) on the image viewer screen to hide the carousels.<br><br>
 
-                            <strong>🎲 GAME — Play Against the Program:</strong> The last button in the right carousel turns a game preset into a round of person versus machine. Tap 🎲 GAME to open. Pick a Game, choose a game, then choose your options and tap Play. The program makes its own secret pick, your photo is transformed accordingly, and the finished image shows the result along with your picks and the answer.<br>
+                            <strong><i class="mk-ti" data-icon="game"></i> GAME — Play Against the Program:</strong> The last button in the right carousel turns a game preset into a round of person versus machine. Tap GAME (game controller) to open. Pick a Game, choose a game, then choose your options and tap Play. The program makes its own secret pick, your photo is transformed accordingly, and the finished image shows the result along with your picks and the answer.<br>
 
-                            Every game preset also works as an ordinary preset. Used normally from LOAD or MULTI it simply performs its transformation with no game text at all — the game only runs when you go in through the 🎲 GAME button.<br><br>
+                            Every game preset also works as an ordinary preset. Used normally from LOAD or MULTI it simply performs its transformation with no game text at all — the game only runs when you go in through the GAME button.<br><br>
 
                             <strong>Build Your Own Game List:</strong> At the bottom of the Pick a Game screen are two buttons.<br>
                             • <strong>ADD:</strong> Shows every preset in your library that carries the GAME category and is not already on the list. Tap the preset you want, then tap Apply.<br>
@@ -1323,7 +1336,7 @@
 
                     <!-- Uploading Images -->
                     <div id="section-uploading-images" class="tutorial-section">
-                        <h4 class="tutorial-heading">📥 Uploading Images</h4>
+                        <h4 class="tutorial-heading">Uploading Images</h4>
                         <p class="tutorial-text">
                             You can import images from the web directly into your gallery using QR codes (special thanks to WWTV). Here's how:<br><br>
                             <strong>Step-by-Step Process:</strong><br>
@@ -1331,10 +1344,10 @@
                             2. Copy the <strong>direct link</strong> (must end in .png, .jpg, .jpeg, .gif, or .webp)<br>
                             3. Go to <strong>qr-code-generator.com</strong> and paste the direct link<br>
                             4. Generate and download/display the QR code<br>
-                            5. Go to menu (☰)/settings (⚙️) in the Magic Kamera plugin<br>
+                            5. Go to menu <i class="mk-ti" data-icon="menu"></i> / settings <i class="mk-ti" data-icon="gear"></i> in the Magic Kamera plugin<br>
                             6. Select the resolution of the image under Import Settings<br>
                             7. Exit settings and menu<br>  
-                            8. Go to gallery (🖼️)<br>
+                            8. Go to gallery <i class="mk-ti" data-icon="gallery"></i><br>
                             9. <strong>Press the Import button</strong><br>
                             10. Press the Scan QR Code button<br>
                             11. Point your R1 camera at the QR code<br>
@@ -1355,19 +1368,19 @@
              
                     <!-- Edit Image Features -->
                     <div id="section-edit-image" class="tutorial-section">
-                        <h4 class="tutorial-heading">✏️ Edit Image Features</h4>
+                        <h4 class="tutorial-heading">Edit Image Features</h4>
                         <p class="tutorial-text">
-                            <strong>How to Access:</strong> While viewing any photo in full-screen, tap the ✏️ EDIT button. Single click (default) on the screen to hide.<br><br>
+                            <strong>How to Access:</strong> While viewing any photo in full-screen, tap the EDIT button <i class="mk-ti" data-icon="edit"></i> (pencil). Single click (default) on the screen to hide.<br><br>
                             
                             <strong>Available Tools:</strong><br>
                             The image editor provides several professional editing tools located on the right side of the screen:<br><br>
 
-                            <strong>✏️ Draw:</strong> Located at the top of the right carousel, above Crop. Tap the Draw button to enter draw mode — the button lights up orange to show drawing is active. While draw mode is on, the Brightness and Contrast sliders at the top are replaced by three drawing buttons: Blank, Color, and Tip. Tap the Draw button again to exit draw mode; the button turns off and the Brightness and Contrast sliders return. You can freely switch in and out of draw mode, and you can still Undo and Save just like any other edit.<br><br>
+                            <strong><i class="mk-ti" data-icon="draw"></i> Draw:</strong> (brush) Located at the top of the right carousel, above Crop. Tap the Draw button to enter draw mode — the button lights up orange to show drawing is active. While draw mode is on, the Brightness and Contrast sliders at the top are replaced by three drawing buttons: Blank, Color, and Tip. Tap the Draw button again to exit draw mode; the button turns off and the Brightness and Contrast sliders return. You can freely switch in and out of draw mode, and you can still Undo and Save just like any other edit.<br><br>
 
                             <strong>The three draw buttons (top of screen):</strong><br>
                             • <strong>⬛ Blank Canvas:</strong> Replaces the current photo with a solid black canvas so you can draw from scratch. Your original photo is not deleted — it is only set aside; if you exit without saving, nothing is lost. If you do NOT tap Blank Canvas, you draw directly on top of your photo instead.<br>
                             • <strong>🎨 Color:</strong> Opens the color picker for your pencil (with an × to close). The small swatch on the button shows your current pencil color — white by default.<br>
-                            • <strong>✏️ Tip:</strong> Opens a pencil tip size selector with five sizes — Fine, Small, Medium, Large, and Xtra Large. The button shows a small preview dot in your current color plus a number, both of which update to reflect the size and color you have chosen.<br><br>
+                            • <strong>Tip:</strong> Opens a pencil tip size selector with five sizes — Fine, Small, Medium, Large, and Xtra Large. The button shows a small preview dot in your current color plus a number, both of which update to reflect the size and color you have chosen.<br><br>
 
                             <strong>Drawing on the canvas:</strong><br>
                             Drag your finger across the image or black canvas to draw a line in the selected color and tip size. Because the R1 screen is small, the drawing is tuned so that a small finger movement produces a larger stroke — this makes drawing feel natural and lets you cover more area with less physical movement. A quick tap leaves a single dot.<br><br>
@@ -1438,14 +1451,14 @@
 
                     <!-- Settings -->
                     <div id="section-settings" class="tutorial-section">
-                        <h4 class="tutorial-heading">⚙️ Settings</h4>
+                        <h4 class="tutorial-heading">Settings</h4>
                         <p class="tutorial-text">
                             <strong>Resolution:</strong> VGA (640x480) to HD (3264x2448). If you want images to appear in magic gallery, choose lower settings. Higher settings will slow the camera.<br>
                             <strong>Aspect Ratio:</strong> Choose 1:1 square or 16:9 letterbox, or if unchecked neither. Default is neither. Choose an aspect ratio to display the full image, preventing accidental cropping. We strongly recommend selecting an aspect ratio.<br>
                             <strong>Burst:</strong> Number of photos and capture speed<br>
                             <!-- <strong>White Balance:</strong> Adjust color temperature of image so white objects appear white and colors realistic<br> -->
                             <strong>Timer:</strong> Countdown time and repeat interval<br>
-                            <strong>Master Prompt:</strong> Append text to every AI transformation to customize. This can be accessed from the main camera screen and the gallery by pressing the MASTER button in the gallery or the 📝 MASTER button in the left side carousel in main camera screen. You may add text fields with different master prompts to combine. Tap the ACTIVE/OFF badge on the right of a prompt to switch that one on or off. Every prompt has a name (Prompt 1, Prompt 2 and so on): hard press the name to rename it, or tap the name once to collapse its text box so only the name and the ACTIVE/OFF badge remain — tap again to reopen. Hard press a text box to hear that prompt read out loud. You can also scroll to highlight a prompt and press the side button to activate or deactivate.  If you delete a master prompt, you may recover within the Restore Deleted Items section in Settings (under the MASTER tab).<br>
+                            <strong>Master Prompt:</strong> Append text to every AI transformation to customize. This can be accessed from the main camera screen and the gallery by pressing the MASTER button in the gallery or the MASTER button (lines with a pen) in the left side carousel in main camera screen. You may add text fields with different master prompts to combine. Tap the ACTIVE/OFF badge on the right of a prompt to switch that one on or off. Every prompt has a name (Prompt 1, Prompt 2 and so on): hard press the name to rename it, or tap the name once to collapse its text box so only the name and the ACTIVE/OFF badge remain — tap again to reopen. Hard press a text box to hear that prompt read out loud. You can also scroll to highlight a prompt and press the side button to activate or deactivate.  If you delete a master prompt, you may recover within the Restore Deleted Items section in Settings (under the MASTER tab).<br>
                             <strong>Motion Detection:</strong> Sensitivity, start delay, continuous capture<br>
                             <strong>Visible Presets:</strong> Select the imported presets you want to see in preset menus. Default all. Can select all, remove individually or remove all (the Ron setting). Each preset has categories indicated at the bottom of the visible preset menu.<br>
                             <strong>Preset Builder:</strong> Made to follow a sequence. Click return to go to next selection. Select prompt templates and chips to help you create new and exciting presets. Categories must be separated by commas. You can also create multiple option presets with single or multi-selection! This is a very useful tool that includes prompting tips. You can access the Preset Builder from Settings, or directly from the main menu by tapping the <strong>+</strong> button in the menu header.<br>
@@ -1467,7 +1480,7 @@
                             2. Copy the <strong>direct link</strong> (must end in .json)<br>
                             3. Go to <strong>qr-code-generator.com</strong> and paste the direct link<br>
                             4. Generate and download/display the QR code<br>
-                            5. Go to menu (☰)/settings (⚙️)/📂 Preset File Settings in the Magic Kamera plugin<br>
+                            5. Go to menu <i class="mk-ti" data-icon="menu"></i> / settings <i class="mk-ti" data-icon="gear"></i> / Preset File Settings in the Magic Kamera plugin<br>
                             6. Click on the Preset Sources Tab (default)<br>
                             7. Scroll down to the Import Source via QR Code section<br>
                             8. Press the Scan QR Code button<br>
@@ -1490,7 +1503,7 @@
                             2. Copy the <strong>direct link</strong> (must end in .png, .jpg, .jpeg, .gif, or .webp)<br>
                             3. Go to <strong>qr-code-generator.com</strong> and paste the direct link<br>
                             4. Generate and download/display the QR code<br>
-                            5. Go to menu (☰)/settings (⚙️)/📂 Preset File Settings in the Magic Kamera plugin<br>
+                            5. Go to menu <i class="mk-ti" data-icon="menu"></i> / settings <i class="mk-ti" data-icon="gear"></i> / Preset File Settings in the Magic Kamera plugin<br>
                             6. Click on the Preview Images Tab<br>
                             7. Press the Scan QR Code button<br>
                             8. Point your R1 camera at the QR code<br>
@@ -1513,7 +1526,7 @@
 
                     <!-- Tips & Tricks -->
                     <div id="section-tips-tricks" class="tutorial-section">
-                        <h4 class="tutorial-heading">💡 Tips & Tricks</h4>
+                        <h4 class="tutorial-heading">Tips & Tricks</h4>
                         <p class="tutorial-text">
                             • <strong>Add to Favorites:</strong> In the menu, tap the star (☆) next to presets you love.<br>
                             • <strong>Sample Image Preview:</strong> When you long press on a preset, you are provided a sample image preview of what the style will look like. Once the preview image is visible, you can scroll presets using preview images by either touch scrolling up/down or using the scroll wheel. Within two areas of the program, pressing the r1 device's side button selects the preview image being viewed: the Main Menu AI preset list and the gallery load preset list. These are the only two areas where the side button selects the preset using the preview image.<br>
@@ -1529,7 +1542,7 @@
 
                     <!-- Advanced Features -->
                     <div id="section-advanced-features" class="tutorial-section">
-                        <h4 class="tutorial-heading">🔧 Advanced Features & Miscellaneous</h4>
+                        <h4 class="tutorial-heading">Advanced Features & Miscellaneous</h4>
                         <p class="tutorial-text">
                             <strong>Tutorial Searching:</strong> The tutorial has a search engine. Type your search using individual words or sentences. The back and forward arrows cycle through the text to find typed words.<br>
 
@@ -1545,7 +1558,7 @@
 
                     <!-- Troubleshooting -->
                     <div id="section-troubleshooting" class="tutorial-section">
-                        <h4 class="tutorial-heading">🔍 Troubleshooting</h4>
+                        <h4 class="tutorial-heading">Troubleshooting</h4>
                         <p class="tutorial-text">
                             <strong>Camera not working:</strong> You need to make certain that you import at least one preset or create your own preset in the preset builder for the camera to work.  Otherwise, you will get a Camera access denied error at the footer of the main camera screen. 
                         </p>
@@ -1650,7 +1663,7 @@ All of the presets are optimized to avoid "camera ran dry" or "content filter" i
         <div id="gallery-modal" class="gallery-modal" style="display: none;">
             <div class="gallery-content">
                 <div class="gallery-header">
-                    <h3>GALLERY (<span id="gallery-count">0</span>)</h3>
+                    <h3>Gallery (<span id="gallery-count">0</span>)</h3>
                     <button id="gallery-import-button" class="batch-toggle-button">Import</button>
                     <button id="batch-mode-toggle" class="batch-toggle-button">Select</button>
                     <button id="close-gallery" class="close-button">×</button>
@@ -1685,7 +1698,7 @@ All of the presets are optimized to avoid "camera ran dry" or "content filter" i
                                 <span class="date-button-text">End</span>
                             </button>
                             <button id="gallery-sort-btn" class="gallery-sort-button">
-                                <span id="gallery-sort-label">🔀 SORT</span>
+                                <span id="gallery-sort-label">Sort</span>
                                 <span class="gallery-sort-chevron">▾</span>
                             </button>
                         </div>
@@ -1727,7 +1740,7 @@ All of the presets are optimized to avoid "camera ran dry" or "content filter" i
         <!-- Combined image indicator — shows above preset header when in combine mode -->
         <div id="viewer-combined-indicator" class="viewer-combined-indicator">🖼️🖼️ COMBINED IMAGE</div>
         <!-- Preset name header between delete and close — tappable -->
-        <div id="viewer-preset-header" class="viewer-preset-header">NO PRESET LOADED</div>
+        <div id="viewer-preset-header" class="viewer-preset-header">No preset loaded</div>
         <!-- Left carousel: MASTER and OPTIONS — default visible, single click to hide -->
         <div id="viewer-left-carousel" class="viewer-left-carousel">
             <div class="viewer-left-carousel-track">
@@ -1797,8 +1810,8 @@ All of the presets are optimized to avoid "camera ran dry" or "content filter" i
                     <h3>Edit Image</h3>
                     <div class="editor-header-buttons">
                         <button id="draw-settings-button" class="close-button" title="Draw settings">⚙</button>
-                        <button id="undo-edit-button" class="editor-header-undo-button">↶ Undo</button>
-                        <button id="save-edit-button" class="editor-header-save-button">💾 Save</button>
+                        <button id="undo-edit-button" class="editor-header-undo-button">Undo</button>
+                        <button id="save-edit-button" class="editor-header-save-button">Save</button>
                         <button id="close-image-editor" class="close-button">×</button>
                     </div>
                 </div>
@@ -1958,7 +1971,7 @@ All of the presets are optimized to avoid "camera ran dry" or "content filter" i
 <div id="button-settings-submenu" class="submenu" style="display: none;">
     <div class="submenu-content">
         <div class="submenu-header">
-            <h3>BUTTON SETTINGS</h3>
+            <h3>Button settings</h3>
             <button id="button-settings-back" class="close-button">×</button>
         </div>
         <div class="btn-settings-tab-bar" style="margin-bottom: 2px;">
